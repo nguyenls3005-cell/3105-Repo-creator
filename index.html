@@ -7,7 +7,7 @@
 <title>3105 Repo Creator</title>
 <style>
 :root{
- --ios-scale:.84;
+ --ios-scale:.68;
  --bg:#07080d;
  --group:rgba(16,18,28,.40);
  --row:rgba(24,27,40,.40);
@@ -20,10 +20,10 @@
  --green:#34d399;
 }
 @media(max-width:480px){
- :root{--ios-scale:.78}
+ :root{--ios-scale:.62}
 }
 @media(max-width:380px){
- :root{--ios-scale:.72}
+ :root{--ios-scale:.56}
 }
 
 *{box-sizing:border-box}
@@ -75,7 +75,7 @@ body{
  justify-content:center;
  width:100%;
  overflow-x:hidden;
- padding-bottom:28px;
+ padding-bottom:20px;
 }
 .ios-shell{
  width:390px;
@@ -151,7 +151,7 @@ header{
 .lang-btn:hover{border-color:var(--accent)}
 
 main{
- padding:8px 10px 16px;
+ padding:8px 10px 14px;
 }
 
 .ios-title-block{
@@ -576,7 +576,7 @@ textarea{
     <span data-i18n="brandTitle">3105 Repo Creator</span>
    </div>
    <div class="header-right">
-    <span class="header-sub" data-i18n="headerSub">iOS · v4.4</span>
+    <span class="header-sub" data-i18n="headerSub">iOS · v4.5</span>
     <button class="lang-btn" id="langToggle" type="button">EN</button>
    </div>
   </header>
@@ -837,7 +837,7 @@ function syncScaleHeight(){
  const cs=getComputedStyle(document.documentElement);
  const scale=parseFloat(cs.getPropertyValue("--ios-scale"))||1;
  const rawH=shell.scrollHeight;
- wrap.style.height=Math.ceil(rawH*scale+24)+"px";
+ wrap.style.height=Math.ceil(rawH*scale+16)+"px";
 }
 
 /* Sakura blurred backdrop */
@@ -899,7 +899,7 @@ let hiddenPackageFields=new Set();
 const i18n={
  vi:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v4.4",
+  headerSub:"iOS · v4.5",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"Tạo repo và package theo định dạng iOS, xuất đúng chuẩn JSON.",
@@ -954,7 +954,7 @@ const i18n={
  },
  en:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v4.4",
+  headerSub:"iOS · v4.5",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"iPhone-scaled dark glass UI for creating repos and packages with valid JSON.",
