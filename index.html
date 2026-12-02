@@ -7,7 +7,6 @@
 <title>3105 Repo Creator</title>
 <style>
 :root{
- --ios-scale:1.06;
  --bg:#06070b;
  --group:rgba(16,18,28,.40);
  --row:rgba(24,27,42,.40);
@@ -19,19 +18,14 @@
  --sep:rgba(255,255,255,.14);
  --green:#34d399;
 }
-@media(max-width:480px){
- :root{--ios-scale:1.02}
-}
-@media(max-width:380px){
- :root{--ios-scale:.96}
-}
 
 *{box-sizing:border-box}
 html{
- scroll-behavior:smooth;
+ scroll-behavior:auto;
  scroll-padding-top:50px;
  -webkit-text-size-adjust:none;
  text-size-adjust:none;
+ overscroll-behavior-y:auto;
 }
 body{
  margin:0;
@@ -42,6 +36,9 @@ body{
  font-size:13.5px;
  line-height:1.36;
  overflow-x:hidden;
+ overflow-y:auto;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior-y:auto;
  position:relative;
 }
 
@@ -58,24 +55,20 @@ body{
   linear-gradient(180deg, #06070b 0%, #0b090c 48%, #050609 100%);
 }
 
-/* Zoomed/close-up iPhone centered column on mobile, full maximum width on desktop */
+/* Mobile native centered column */
 .ios-shell-wrap{
  position:relative;
  z-index:1;
  display:flex;
  justify-content:center;
  width:100%;
- overflow-x:hidden;
- padding-bottom:24px;
+ padding-bottom:28px;
 }
 .ios-shell{
- width:390px;
- flex-shrink:0;
- transform:scale(var(--ios-scale));
- transform-origin:top center;
- margin-bottom:calc((var(--ios-scale) - 1) * 100%);
+ width:min(390px,100%);
 }
 
+/* Full maximum width on desktop */
 @media(min-width:768px){
  body{
   font-size:16px;
@@ -86,9 +79,6 @@ body{
  }
  .ios-shell{
   width:min(1280px,96vw);
-  flex-shrink:1;
-  transform:none;
-  margin-bottom:0;
  }
  header{
   height:52px;
@@ -332,6 +322,7 @@ textarea{
  resize:vertical;
  min-height:44px;
  line-height:1.3;
+ -webkit-overflow-scrolling:touch;
 }
 
 .color-box{
@@ -480,6 +471,8 @@ textarea{
  font:11.5px/1.45 "SFMono-Regular",Consolas,monospace;
  white-space:pre;
  overflow:auto;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior:contain;
  max-height:250px;
  min-height:105px;
 }
@@ -650,7 +643,7 @@ textarea{
     <span data-i18n="brandTitle">3105 Repo Creator</span>
    </div>
    <div class="header-right">
-    <span class="header-sub" data-i18n="headerSub">iOS · v5.6</span>
+    <span class="header-sub" data-i18n="headerSub">iOS · v5.7</span>
     <button class="lang-btn" id="langToggle" type="button">EN</button>
    </div>
   </header>
@@ -906,19 +899,6 @@ textarea{
 const $=id=>document.getElementById(id);
 const APP_LOGO="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png";
 
-function syncScaleHeight(){
- const shell=$("iosShell");
- const wrap=shell.parentElement;
- const cs=getComputedStyle(document.documentElement);
- const scale=parseFloat(cs.getPropertyValue("--ios-scale"))||1;
- const rawH=shell.scrollHeight;
- if(window.innerWidth>=768){
-  wrap.style.height="auto";
- }else{
-  wrap.style.height=Math.ceil(rawH*scale+18)+"px";
- }
-}
-
 let lang="vi";
 let packages=[];
 let editingIndex=-1;
@@ -928,7 +908,7 @@ let hiddenPackageFields=new Set();
 const i18n={
  vi:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v5.6",
+  headerSub:"iOS · v5.7",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"Tạo repo và package theo định dạng iOS, xuất đúng chuẩn JSON.",
@@ -984,7 +964,7 @@ const i18n={
  },
  en:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v5.6",
+  headerSub:"iOS · v5.7",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"iPhone-scaled dark glass UI for creating repos and packages with valid JSON.",
@@ -1060,7 +1040,6 @@ function applyLanguage(){
   if(ta)ta.placeholder=t("osBuildPlaceholder");
  });
  renderPackages();
- syncScaleHeight();
 }
 
 $("langToggle").onclick=()=>{
@@ -1266,13 +1245,11 @@ function addOS(min="",max="",builds="",forceBuilds=false){
    row.classList.remove("has-builds");
    row.querySelector(".build-col").remove();
   }
-  syncScaleHeight();
  }
 
  row.querySelector(".remove-os").onclick=()=>{
   row.remove();
   updateJSON();
-  syncScaleHeight();
  };
  row.querySelector(".min").addEventListener("input",()=>{
   syncBuildsVisibility();
@@ -1288,7 +1265,6 @@ function addOS(min="",max="",builds="",forceBuilds=false){
  }
  $("osRows").appendChild(row);
  updateJSON();
- syncScaleHeight();
 }
 
 $("addOS").onclick=()=>addOS("","","",false);
@@ -1381,7 +1357,6 @@ function updateJSON(){
   preview.innerHTML="";
   preview.appendChild(img);
  }
- syncScaleHeight();
 }
 
 function renderPackages(){
@@ -1470,7 +1445,6 @@ function resetPackageForm(){
  $("cancelEdit").classList.add("hidden");
  $("createPackage").textContent=t("btnCreatePkg");
  $("packageHeading").textContent=t("pkgHeading");
- syncScaleHeight();
 }
 
 function editPackage(index){
@@ -1511,58 +1485,37 @@ function editPackage(index){
  $("createPackage").textContent=lang==="vi"?"Lưu thay đổi":"Save Changes";
  $("packageHeading").textContent=lang==="vi"?"Sửa Package":"Edit Package";
  $("cancelEdit").classList.remove("hidden");
- $("packagePanel").scrollIntoView({behavior:"smooth"});
- syncScaleHeight();
+ $("packagePanel").scrollIntoView();
 }
 
-/* Read JSON without validation/blocking */
-function readRawJSON(raw){
- const text=String(raw||"").replace(/^\uFEFF/,"").trim();
- if(!text)return {};
+function baseNameFromFile(fileName){
+ return String(fileName||"")
+  .replace(/\.[^.]+$/,"")
+  .trim();
+}
+
+function applyImportedFile(rawText,fileName){
+ const baseName=baseNameFromFile(fileName);
+ let parsed={};
  try{
-  const obj=JSON.parse(text);
-  return obj && typeof obj==="object" ? obj : {};
+  const obj=JSON.parse(String(rawText||"").replace(/^\uFEFF/,"").trim());
+  if(obj && typeof obj==="object" && !Array.isArray(obj))parsed=obj;
  }catch(_){
-  // Fallback: extract key/value pairs loosely if raw text isn't strict JSON
-  const out={};
-  const strMatches=[...text.matchAll(/"([^"]+)"\s*:\s*"((?:\\.|[^"\\])*)"/g)];
-  for(const m of strMatches){
-   try{out[m[1]]=JSON.parse('"'+m[2]+'"');}catch(e){out[m[1]]=m[2];}
-  }
-  const numMatches=[...text.matchAll(/"([^"]+)"\s*:\s*(-?\d+(?:\.\d+)?)/g)];
-  for(const m of numMatches){
-   if(!(m[1] in out))out[m[1]]=Number(m[2]);
-  }
-  const pkgIdx=text.indexOf('"packages"');
-  if(pkgIdx!==-1){
-   const arrStart=text.indexOf("[",pkgIdx);
-   if(arrStart!==-1){
-    let depth=0,inStr=false,esc=false,end=-1;
-    for(let i=arrStart;i<text.length;i++){
-     const c=text[i];
-     if(inStr){
-      if(esc)esc=false;
-      else if(c==="\\")esc=true;
-      else if(c==='"')inStr=false;
-     }else{
-      if(c==='"')inStr=true;
-      else if(c==="[")depth++;
-      else if(c==="]"){depth--;if(depth===0){end=i;break;}}
-     }
-    }
-    if(end!==-1){
-     const arrSlice=text.slice(arrStart,end+1).replace(/,\s*([}\]])/g,"$1");
-     try{out.packages=JSON.parse(arrSlice);}catch(e){}
-    }
-   }
-  }
-  return out;
+  parsed={};
  }
-}
 
-function applyImportedJSON(parsed){
- if(parsed.identifier!==undefined)$("repoId").value=String(parsed.identifier);
- if(parsed.name!==undefined)$("repoName").value=String(parsed.name);
+ // Auto-fill name from file name if missing; identifier uses file name if empty
+ const resolvedName=(parsed.name!==undefined && String(parsed.name).trim()!=="")
+  ? String(parsed.name)
+  : (baseName || $("repoName").value);
+
+ if(resolvedName)$("repoName").value=resolvedName;
+
+ if(parsed.identifier!==undefined && String(parsed.identifier).trim()!==""){
+  $("repoId").value=String(parsed.identifier);
+ }else if(baseName && !$("repoId").value.trim()){
+  $("repoId").value=baseName;
+ }
 
  if(parsed.description!==undefined){
   hiddenRepoFields.delete("description");
@@ -1595,11 +1548,10 @@ function applyImportedJSON(parsed){
  $("packagePanel").classList.remove("hidden");
  $("managePanel").classList.remove("hidden");
  $("nextPackage").textContent="+ Create Package "+(packages.length+1);
- $("managePanel").scrollIntoView({behavior:"smooth"});
  toast(
   lang==="vi"
-   ? `Đã nạp · ${packages.length} package`
-   : `Loaded · ${packages.length} package${packages.length===1?"":"s"}`
+   ? `Đã nạp ${resolvedName || fileName} · ${packages.length} package`
+   : `Loaded ${resolvedName || fileName} · ${packages.length} pkg`
  );
 }
 
@@ -1613,12 +1565,11 @@ $("jsonFileInput").addEventListener("change",e=>{
  if(!file)return;
  const reader=new FileReader();
  reader.onload=()=>{
-  const parsed=readRawJSON(reader.result);
-  applyImportedJSON(parsed);
+  applyImportedFile(reader.result,file.name);
   e.target.value="";
  };
  reader.onerror=()=>{
-  toast(lang==="vi"?"Không đọc được file":"Failed to read file");
+  applyImportedFile("",file.name);
   e.target.value="";
  };
  reader.readAsText(file,"utf-8");
@@ -1639,7 +1590,7 @@ $("createRepo").onclick=()=>{
  $("managePanel").classList.remove("hidden");
  $("createRepo").textContent=t("btnRepoUpdated");
  updateJSON();
- $("packagePanel").scrollIntoView({behavior:"smooth"});
+ $("packagePanel").scrollIntoView();
 };
 
 $("createPackage").onclick=()=>{
@@ -1655,7 +1606,7 @@ $("createPackage").onclick=()=>{
  renderPackages();
  updateJSON();
  $("nextPackage").textContent="+ Create Package "+(packages.length+1);
- $("managePanel").scrollIntoView({behavior:"smooth"});
+ $("managePanel").scrollIntoView();
 };
 
 $("cancelEdit").onclick=()=>{
@@ -1667,11 +1618,11 @@ $("nextPackage").onclick=()=>{
  resetPackageForm();
  $("packageHeading").textContent=t("pkgHeading")+" "+(packages.length+1);
  $("createPackage").textContent=t("btnCreatePkg");
- $("packagePanel").scrollIntoView({behavior:"smooth"});
+ $("packagePanel").scrollIntoView();
 };
 
 $("backToRepo").onclick=()=>{
- $("repoPanel").scrollIntoView({behavior:"smooth"});
+ $("repoPanel").scrollIntoView();
 };
 
 document.querySelectorAll("[data-remove]").forEach(button=>{
@@ -1735,7 +1686,6 @@ $("downloadPackages").onclick=()=>{
  $(id).addEventListener("change",updateJSON);
 });
 
-window.addEventListener("resize",syncScaleHeight);
 $("pDate").value=new Date().toISOString().slice(0,10);
 loadDefaultOSRows();
 applyLanguage();
