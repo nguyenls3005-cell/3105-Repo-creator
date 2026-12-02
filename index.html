@@ -2,36 +2,34 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08090e">
 <title>3105 Repo Creator</title>
 <style>
 :root{
- --ui-scale:.82;
- --bg:#08090e;
- --glass:rgba(14,16,26,.40);
- --glass-sub:rgba(22,26,40,.40);
- --glass-deep:rgba(8,10,16,.44);
- --ink:#f4f6fc;
- --muted:#bcc3d8;
+ --ios-scale:.74;
+ --bg:#07080d;
+ --group:rgba(16,18,28,.40);
+ --row:rgba(24,27,40,.40);
+ --row-deep:rgba(9,11,18,.44);
+ --ink:#f5f7fc;
+ --muted:#b8c0d6;
  --accent:#8b7bff;
- --accent-hover:#7664ff;
- --accent-ink:#ffffff;
- --line:rgba(255,255,255,.15);
- --soft:rgba(139,123,255,.28);
+ --accent-soft:rgba(139,123,255,.28);
+ --sep:rgba(255,255,255,.13);
  --green:#34d399;
 }
-@media(max-width:600px){
- :root{--ui-scale:.72}
+@media(max-width:480px){
+ :root{--ios-scale:.68}
 }
-@media(max-width:400px){
- :root{--ui-scale:.66}
+@media(max-width:380px){
+ :root{--ios-scale:.62}
 }
 
 *{box-sizing:border-box}
 html{
  scroll-behavior:smooth;
- scroll-padding-top:44px;
+ scroll-padding-top:40px;
  -webkit-text-size-adjust:none;
  text-size-adjust:none;
 }
@@ -40,14 +38,14 @@ body{
  min-height:100vh;
  background:var(--bg);
  color:var(--ink);
- font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
- font-size:11px;
- line-height:1.3;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,sans-serif;
+ font-size:10px;
+ line-height:1.28;
  overflow-x:hidden;
  position:relative;
 }
 
-/* Blurred sakura background */
+/* Sakura blurred backdrop */
 .bg-layer{
  position:fixed;
  inset:0;
@@ -59,23 +57,32 @@ body{
  width:100%;
  height:100%;
  object-fit:cover;
- filter:blur(10px) saturate(1.2) brightness(.58);
+ filter:blur(11px) saturate(1.2) brightness(.55);
  transform:scale(1.08);
 }
 .bg-layer::after{
  content:"";
  position:absolute;
  inset:0;
- background:linear-gradient(180deg,rgba(10,12,20,.28),rgba(8,9,14,.52));
+ background:linear-gradient(180deg,rgba(9,11,18,.30),rgba(7,8,13,.56));
 }
 
-/* Full-page proportional scale wrapper */
-.scale-stage{
+/* iPhone-style centered column with proportional scale */
+.ios-shell-wrap{
  position:relative;
  z-index:1;
- width:calc(100% / var(--ui-scale));
- transform:scale(var(--ui-scale));
- transform-origin:top left;
+ display:flex;
+ justify-content:center;
+ width:100%;
+ overflow-x:hidden;
+ padding-bottom:28px;
+}
+.ios-shell{
+ width:390px;
+ flex-shrink:0;
+ transform:scale(var(--ios-scale));
+ transform-origin:top center;
+ margin-bottom:calc((var(--ios-scale) - 1) * 100%);
 }
 
 button,input,textarea,select{
@@ -86,10 +93,11 @@ button,input,textarea,select{
 }
 button{cursor:pointer}
 
+/* iOS top navigation bar */
 header{
- height:34px;
- background:var(--glass);
- border-bottom:1px solid var(--line);
+ height:32px;
+ background:var(--group);
+ border-bottom:1px solid var(--sep);
  display:flex;
  align-items:center;
  justify-content:space-between;
@@ -98,23 +106,25 @@ header{
  position:sticky;
  top:0;
  z-index:20;
- backdrop-filter:blur(16px);
- -webkit-backdrop-filter:blur(16px);
+ backdrop-filter:blur(18px);
+ -webkit-backdrop-filter:blur(18px);
+ border-radius:0 0 11px 11px;
 }
 .brand{
  display:flex;
  align-items:center;
- gap:6px;
- font-weight:750;
- font-size:10.5px;
+ gap:5.5px;
+ font-weight:700;
+ font-size:10px;
+ letter-spacing:-.1px;
  white-space:nowrap;
 }
 .logo{
- width:18px;
- height:18px;
+ width:16px;
+ height:16px;
  border-radius:4px;
  object-fit:cover;
- border:1px solid var(--line);
+ border:1px solid var(--sep);
  display:block;
 }
 .header-right{
@@ -123,114 +133,93 @@ header{
  gap:5px;
 }
 .header-sub{
- font-size:8.5px;
+ font-size:8px;
  color:var(--muted);
 }
 .lang-btn{
- border:1px solid var(--line);
- background:var(--glass-sub);
- color:var(--ink);
+ border:1px solid var(--sep);
+ background:var(--row);
+ color:#e9e6ff;
  border-radius:999px;
  padding:1.5px 7px;
- font-size:8.5px;
- font-weight:750;
- line-height:1.25;
+ font-size:8px;
+ font-weight:700;
+ line-height:1.2;
  backdrop-filter:blur(12px);
  -webkit-backdrop-filter:blur(12px);
 }
 .lang-btn:hover{border-color:var(--accent)}
 
 main{
- max-width:740px;
- margin:8px auto 0;
- padding:0 8px 32px;
+ padding:7px 9px 14px;
 }
-.hero{
- margin-bottom:6px;
- padding:6px 9px;
- border-radius:11px;
- background:var(--glass);
- border:1px solid var(--line);
- backdrop-filter:blur(16px);
- -webkit-backdrop-filter:blur(16px);
+
+.ios-title-block{
+ padding:2px 4px 6px;
 }
 .eyebrow{
- font-size:7.5px;
- font-weight:800;
- letter-spacing:1.1px;
+ font-size:7px;
+ font-weight:700;
+ letter-spacing:.9px;
  color:#cfc8ff;
  text-transform:uppercase;
 }
 h1{
- font-size:13.5px;
+ font-size:14px;
  font-weight:800;
- letter-spacing:-.2px;
+ letter-spacing:-.25px;
  margin:1px 0;
  line-height:1.15;
 }
-.hero p{
+.ios-title-block p{
  margin:0;
- font-size:9px;
- color:var(--muted);
-}
-
-.layout{
- display:grid;
- grid-template-columns:minmax(0,1fr) 230px;
- gap:7px;
- align-items:start;
-}
-
-.panel{
- background:var(--glass);
- border:1px solid var(--line);
- border-radius:11px;
- padding:7px 8px;
- margin-bottom:7px;
- backdrop-filter:blur(16px);
- -webkit-backdrop-filter:blur(16px);
-}
-.panel-head{
- display:flex;
- justify-content:space-between;
- align-items:flex-start;
- gap:6px;
- margin-bottom:6px;
-}
-.panel-head h2{
- margin:0;
- font-size:10.5px;
- font-weight:750;
-}
-.panel-head p{
- margin:1px 0 0;
  font-size:8.5px;
  color:var(--muted);
 }
-.step{
- background:var(--soft);
- color:#e4e0ff;
- border:1px solid var(--line);
- border-radius:999px;
- padding:1px 5.5px;
+
+/* iOS Grouped Inset Section */
+.ios-section{
+ margin-bottom:10px;
+}
+.ios-section-title{
  font-size:7.5px;
- font-weight:750;
- white-space:nowrap;
+ font-weight:700;
+ letter-spacing:.5px;
+ text-transform:uppercase;
+ color:var(--muted);
+ padding:0 6px 3px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.ios-badge{
+ background:var(--accent-soft);
+ color:#e6e2ff;
+ border:1px solid var(--sep);
+ border-radius:999px;
+ padding:.5px 5.5px;
+ font-size:7px;
+ font-weight:700;
+ letter-spacing:0;
 }
 
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:0 6px;
+.ios-group{
+ background:var(--group);
+ border:1px solid var(--sep);
+ border-radius:11px;
+ overflow:hidden;
+ backdrop-filter:blur(16px);
+ -webkit-backdrop-filter:blur(16px);
 }
-.field{
- min-width:0;
- margin-bottom:5px;
+.ios-row{
+ padding:5.5px 8px;
+ border-bottom:1px solid var(--sep);
+ background:transparent;
 }
-.field.full{
- grid-column:1/-1;
+.ios-row:last-child{
+ border-bottom:0;
 }
-.field-top{
+.ios-row-top{
  display:flex;
  align-items:center;
  justify-content:space-between;
@@ -238,41 +227,41 @@ h1{
  margin-bottom:2px;
 }
 label{
- font-size:9px;
+ font-size:8.5px;
  font-weight:650;
- color:#eef1fa;
+ color:#f0f3fc;
 }
 .hint{
- font-size:8px;
+ font-size:7.5px;
  color:var(--muted);
- margin-top:1.5px;
- line-height:1.2;
+ margin-top:2px;
+ line-height:1.18;
 }
 
 input,textarea,select{
  display:block;
  width:100%;
  min-width:0;
- border:1px solid var(--line);
- border-radius:8px;
- background:var(--glass-sub);
- padding:4px 6.5px;
- font-size:10px;
+ border:1px solid var(--sep);
+ border-radius:7px;
+ background:var(--row);
+ padding:3.5px 6px;
+ font-size:9.5px;
  color:var(--ink);
  outline:none;
  transition:border-color .15s,background .15s;
 }
 input::placeholder,textarea::placeholder{
- color:rgba(215,221,238,.55);
+ color:rgba(218,224,240,.52);
 }
 input:focus,textarea:focus,select:focus{
  border-color:var(--accent);
- background:rgba(28,32,48,.52);
+ background:rgba(30,34,52,.52);
 }
 textarea{
  resize:vertical;
- min-height:34px;
- line-height:1.25;
+ min-height:32px;
+ line-height:1.22;
 }
 
 .color-box{
@@ -281,29 +270,29 @@ textarea{
  gap:5px;
 }
 .color-picker{
- width:22px;
- height:22px;
+ width:20px;
+ height:20px;
  padding:0;
  flex-shrink:0;
- border-radius:6px;
+ border-radius:5px;
  overflow:hidden;
 }
 .color-hex{
  flex:1;
  font-family:"SFMono-Regular",Consolas,monospace;
- font-size:9px;
+ font-size:8.5px;
  text-transform:uppercase;
 }
 
 .remove-field{
  flex-shrink:0;
- width:14px;
- height:14px;
- border:1px solid var(--line);
+ width:13px;
+ height:13px;
+ border:1px solid var(--sep);
  border-radius:999px;
- background:var(--glass-sub);
+ background:var(--row);
  color:var(--muted);
- font-size:10px;
+ font-size:9.5px;
  line-height:1;
  display:grid;
  place-items:center;
@@ -314,10 +303,10 @@ textarea{
 }
 
 .btn{
- border:1px solid var(--line);
+ border:1px solid var(--sep);
  border-radius:999px;
  padding:4.5px 9px;
- font-size:9.5px;
+ font-size:9px;
  font-weight:700;
  display:inline-flex;
  align-items:center;
@@ -328,44 +317,48 @@ textarea{
 .btn:active{opacity:.85}
 .primary{
  background:rgba(139,123,255,.78);
- border-color:rgba(195,185,255,.45);
- color:var(--accent-ink);
+ border-color:rgba(202,194,255,.45);
+ color:#fff;
 }
-.primary:hover{background:rgba(120,102,255,.9)}
-.dark{background:var(--glass-sub);color:#fff}
+.primary:hover{background:rgba(120,102,255,.92)}
+.dark{background:var(--row);color:#fff}
 .dark:hover{background:rgba(255,255,255,.16)}
-.light{background:var(--soft);color:#ebe7ff}
+.light{background:var(--accent-soft);color:#ede9ff}
 .light:hover{background:rgba(139,123,255,.38)}
-.outline{background:var(--glass-sub);color:var(--ink)}
+.outline{background:var(--row);color:var(--ink)}
 .outline:hover{background:rgba(255,255,255,.12)}
 .wide{width:100%}
 .hidden{display:none!important}
-.divider{
- border:0;
- border-top:1px solid var(--line);
- margin:6px 0;
+
+.ios-action-bar{
+ margin-top:6px;
+ display:flex;
+ flex-direction:column;
+ gap:4.5px;
 }
 
-.repo-preview{
- background:var(--glass-sub);
- border:1px solid var(--line);
- border-radius:9px;
- padding:5.5px;
- margin-bottom:5px;
-}
-.repo-info{
+/* Repo summary strip inside iOS group */
+.repo-strip{
  display:flex;
- gap:6px;
  align-items:center;
+ justify-content:space-between;
+ gap:6px;
+ padding:6px 8px;
+ border-bottom:1px solid var(--sep);
+}
+.repo-meta{
+ display:flex;
+ align-items:center;
+ gap:6px;
  min-width:0;
 }
 .repo-icon{
- width:22px;
- height:22px;
+ width:20px;
+ height:20px;
  flex-shrink:0;
- border-radius:5px;
- border:1px solid var(--line);
- background:var(--glass-deep);
+ border-radius:4px;
+ border:1px solid var(--sep);
+ background:var(--row-deep);
  overflow:hidden;
  display:grid;
  place-items:center;
@@ -376,119 +369,96 @@ textarea{
  object-fit:cover;
  display:block;
 }
-.repo-info strong{
+.repo-meta strong{
  display:block;
- font-size:9.5px;
+ font-size:9px;
  overflow-wrap:anywhere;
 }
-.repo-info small{
+.repo-meta small{
  display:block;
- font-size:8px;
- color:var(--muted);
- overflow-wrap:anywhere;
-}
-
-.stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:4px;
- margin-top:4px;
-}
-.stat{
- background:var(--glass-deep);
- border:1px solid var(--line);
- border-radius:7px;
- padding:3.5px 5px;
-}
-.stat strong{
- display:block;
- font-size:10px;
- line-height:1.1;
-}
-.stat span{
- font-size:7px;
- color:var(--muted);
- letter-spacing:.3px;
-}
-
-.json-panel{
- position:sticky;
- top:41px;
-}
-.json-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:4px;
-}
-.json-head h2{
- margin:0;
- font-size:10.5px;
- font-weight:750;
-}
-.live{
- font-size:8px;
- font-weight:750;
- color:var(--green);
-}
-.json-code{
- background:var(--glass-deep);
- color:#e4e9fa;
- border:1px solid var(--line);
- border-radius:8px;
- padding:5.5px;
- font:8.5px/1.42 "SFMono-Regular",Consolas,monospace;
- white-space:pre;
- overflow:auto;
- max-height:240px;
- min-height:85px;
-}
-.json-label{
  font-size:7.5px;
  color:var(--muted);
- margin-top:3px;
+ overflow-wrap:anywhere;
+}
+.mini-pills{
+ display:flex;
+ gap:4px;
+ flex-shrink:0;
+}
+.pill{
+ background:var(--row-deep);
+ border:1px solid var(--sep);
+ border-radius:999px;
+ padding:2px 6px;
+ font-size:7.5px;
+ font-weight:700;
+ color:#e7ecfa;
+}
+.live{
+ color:var(--green);
+ font-size:7.5px;
+ font-weight:750;
 }
 
+.json-code{
+ background:var(--row-deep);
+ color:#e6ebfc;
+ border-radius:8px;
+ padding:5.5px 6.5px;
+ margin:6px 8px 4px;
+ border:1px solid var(--sep);
+ font:8px/1.38 "SFMono-Regular",Consolas,monospace;
+ white-space:pre;
+ overflow:auto;
+ max-height:190px;
+ min-height:76px;
+}
+.json-foot{
+ padding:0 8px 6px;
+ font-size:7px;
+ color:var(--muted);
+}
+
+/* Supported OS rows */
 .os-row{
  display:grid;
- grid-template-columns:1fr 1fr 16px;
+ grid-template-columns:1fr 1fr 15px;
  gap:4px;
  align-items:start;
- margin-bottom:4px;
- padding:5px;
- border:1px solid var(--line);
- border-radius:9px;
- background:var(--glass-sub);
+ padding:5.5px 8px;
+ border-bottom:1px solid var(--sep);
+ background:transparent;
 }
+.os-row:last-child{border-bottom:0}
 .os-row.has-builds{
- grid-template-columns:58px 58px minmax(0,1fr) 16px;
+ grid-template-columns:54px 54px minmax(0,1fr) 15px;
 }
 .os-row label{
- font-size:8px;
+ font-size:7.5px;
  display:block;
  margin-bottom:1.5px;
  color:var(--muted);
 }
 .os-row input,.os-row textarea{
- font-size:9px;
- padding:3.5px 5px;
+ font-size:8.5px;
+ padding:3px 5px;
  border-radius:6px;
- background:var(--glass-deep);
+ background:var(--row-deep);
 }
 .os-row textarea{
- min-height:32px;
+ min-height:30px;
  resize:vertical;
  font-family:"SFMono-Regular",Consolas,monospace;
 }
 .remove-os{
- width:16px;
- height:16px;
- margin-top:12px;
- border:1px solid var(--line);
+ width:15px;
+ height:15px;
+ margin-top:11px;
+ border:1px solid var(--sep);
  border-radius:999px;
- background:var(--glass-deep);
+ background:var(--row-deep);
  color:var(--muted);
- font-size:10px;
+ font-size:9.5px;
  line-height:1;
  display:grid;
  place-items:center;
@@ -496,20 +466,21 @@ textarea{
 
 .checks{
  display:flex;
- gap:10px;
+ gap:12px;
  flex-wrap:wrap;
- margin:5px 0 2px;
+ padding:5.5px 8px;
+ border-top:1px solid var(--sep);
 }
 .checks label{
  display:inline-flex;
  align-items:center;
  gap:4px;
- font-size:9px;
+ font-size:8.5px;
  cursor:pointer;
 }
 .checks input{
- width:10.5px;
- height:10.5px;
+ width:10px;
+ height:10px;
  margin:0;
  accent-color:var(--accent);
 }
@@ -519,23 +490,19 @@ textarea{
  align-items:center;
  justify-content:space-between;
  gap:5px;
- padding:4.5px 6px;
- border:1px solid var(--line);
- border-radius:8px;
- background:var(--glass-sub);
- margin-bottom:4px;
+ padding:5.5px 8px;
+ border-bottom:1px solid var(--sep);
 }
-.package-item.is-hidden{
- opacity:.45;
-}
+.package-item:last-child{border-bottom:0}
+.package-item.is-hidden{opacity:.45}
 .package-item strong{
  display:block;
- font-size:9.5px;
+ font-size:9px;
  overflow-wrap:anywhere;
 }
 .package-item small{
  display:block;
- font-size:8px;
+ font-size:7.5px;
  color:var(--muted);
 }
 .package-actions{
@@ -544,29 +511,29 @@ textarea{
  flex-shrink:0;
 }
 .mini{
- border:1px solid var(--line);
+ border:1px solid var(--sep);
  border-radius:999px;
  padding:1.5px 6px;
- background:var(--soft);
- color:#ebe7ff;
- font-size:8.5px;
+ background:var(--accent-soft);
+ color:#ede9ff;
+ font-size:8px;
  font-weight:700;
 }
 .eye{
- width:18px;
- height:18px;
- border:1px solid var(--line);
+ width:17px;
+ height:17px;
+ border:1px solid var(--sep);
  border-radius:999px;
- background:var(--soft);
- color:#ebe7ff;
- font-size:9px;
+ background:var(--accent-soft);
+ color:#ede9ff;
+ font-size:8.5px;
  display:grid;
  place-items:center;
 }
 .empty{
- font-size:9px;
+ font-size:8.5px;
  color:var(--muted);
- padding:6px;
+ padding:8px;
  text-align:center;
 }
 
@@ -575,14 +542,14 @@ textarea{
  bottom:10px;
  left:50%;
  transform:translate(-50%,10px);
- background:rgba(14,16,26,.65);
+ background:rgba(15,18,28,.68);
  color:#fff;
- border:1px solid var(--line);
+ border:1px solid var(--sep);
  backdrop-filter:blur(14px);
  -webkit-backdrop-filter:blur(14px);
- padding:4.5px 10px;
+ padding:4px 10px;
  border-radius:999px;
- font-size:9.5px;
+ font-size:9px;
  opacity:0;
  transition:.2s;
  z-index:50;
@@ -594,23 +561,6 @@ textarea{
  opacity:1;
  transform:translate(-50%,0);
 }
-
-@media(max-width:640px){
- .layout{
-  grid-template-columns:1fr;
-  gap:6px;
- }
- .json-panel{
-  position:static;
- }
- .grid{
-  grid-template-columns:1fr;
-  gap:0;
- }
- .field.full{
-  grid-column:auto;
- }
-}
 </style>
 </head>
 <body>
@@ -618,250 +568,235 @@ textarea{
  <img id="bgImg" src="" alt="Background">
 </div>
 
-<div class="scale-stage" id="scaleStage">
- <header>
-  <div class="brand">
-   <img class="logo" id="headerLogo" src="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png" alt="3105 Logo">
-   <span data-i18n="brandTitle">3105 Repo Creator</span>
-  </div>
-  <div class="header-right">
-   <span class="header-sub" data-i18n="headerSub">Repo Tool · v4.1</span>
-   <button class="lang-btn" id="langToggle" type="button">EN</button>
-  </div>
- </header>
+<div class="ios-shell-wrap">
+ <div class="ios-shell" id="iosShell">
+  <header>
+   <div class="brand">
+    <img class="logo" id="headerLogo" src="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png" alt="3105 Logo">
+    <span data-i18n="brandTitle">3105 Repo Creator</span>
+   </div>
+   <div class="header-right">
+    <span class="header-sub" data-i18n="headerSub">iOS · v4.2</span>
+    <button class="lang-btn" id="langToggle" type="button">EN</button>
+   </div>
+  </header>
 
- <main>
-  <div class="hero">
-   <div class="eyebrow" data-i18n="eyebrow">3105 DEVELOPMENT TOOLS</div>
-   <h1 data-i18n="heroTitle">Repository Creator</h1>
-   <p data-i18n="heroDesc">Tạo repo và package scale gọn, kính mờ tối đồng bộ, xuất đúng chuẩn JSON.</p>
-  </div>
+  <main>
+   <div class="ios-title-block">
+    <div class="eyebrow" data-i18n="eyebrow">3105 DEVELOPMENT TOOLS</div>
+    <h1 data-i18n="heroTitle">Repository Creator</h1>
+    <p data-i18n="heroDesc">Tạo repo và package theo định dạng iOS, xuất đúng chuẩn JSON.</p>
+   </div>
 
-  <div class="layout">
-   <div>
-    <!-- REPOSITORY -->
-    <section class="panel" id="repoPanel">
-     <div class="panel-head">
-      <div>
-       <h2 data-i18n="repoHeading">Repository Information</h2>
-       <p data-i18n="repoSub">Thông tin cơ bản của kho.</p>
-      </div>
-      <span class="step">01</span>
+   <!-- REPOSITORY -->
+   <section class="ios-section" id="repoPanel">
+    <div class="ios-section-title">
+     <span data-i18n="repoHeading">Repository Information</span>
+     <span class="ios-badge">01</span>
+    </div>
+    <div class="ios-group" id="repoFields">
+     <div class="ios-row">
+      <div class="ios-row-top"><label data-i18n="lblRepoId">Repository Identifier *</label></div>
+      <input id="repoId" value="com.yangjiii.3105" placeholder="com.example.repository">
      </div>
-     <div class="grid" id="repoFields">
-      <div class="field full">
-       <div class="field-top"><label data-i18n="lblRepoId">Repository Identifier *</label></div>
-       <input id="repoId" value="com.yangjiii.3105" placeholder="com.example.repository">
-      </div>
-      <div class="field full">
-       <div class="field-top"><label data-i18n="lblRepoName">Repository Name *</label></div>
-       <input id="repoName" value="3105 Repository" placeholder="3105 Repository">
-      </div>
-      <div class="field full">
-       <div class="field-top">
-        <label data-i18n="lblRepoDesc">Description</label>
-        <button class="remove-field" data-remove="repoDesc" type="button">×</button>
-       </div>
-       <textarea id="repoDesc">Nguồn chính thức cho hệ thống repository của 3105.</textarea>
-      </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblRepoColor">Accent Color (#RRGGBB)</label>
-        <button class="remove-field" data-remove="repoColor" type="button">×</button>
-       </div>
-       <div class="color-box">
-        <input type="color" id="repoColor" class="color-picker" value="#8b7bff">
-        <input type="text" id="repoColorHex" class="color-hex" value="#8B7BFF" maxlength="7" placeholder="#8B7BFF">
-       </div>
-       <div class="hint" data-i18n="hintColor">Mã màu hex chuẩn 6 ký tự (#RRGGBB).</div>
-      </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblRepoIcon">Repository Icon</label>
-        <button class="remove-field" data-remove="repoIcon" type="button">×</button>
-       </div>
-       <input id="repoIcon" value="assets/repository-icon.png" placeholder="assets/icon.png">
-       <div class="hint" data-i18n="hintRepoIcon">Đường dẫn hoặc URL icon repo.</div>
-      </div>
+     <div class="ios-row">
+      <div class="ios-row-top"><label data-i18n="lblRepoName">Repository Name *</label></div>
+      <input id="repoName" value="3105 Repository" placeholder="3105 Repository">
      </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblRepoDesc">Description</label>
+       <button class="remove-field" data-remove="repoDesc" type="button">×</button>
+      </div>
+      <textarea id="repoDesc">Nguồn chính thức cho hệ thống repository của 3105.</textarea>
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblRepoColor">Accent Color (#RRGGBB)</label>
+       <button class="remove-field" data-remove="repoColor" type="button">×</button>
+      </div>
+      <div class="color-box">
+       <input type="color" id="repoColor" class="color-picker" value="#8b7bff">
+       <input type="text" id="repoColorHex" class="color-hex" value="#8B7BFF" maxlength="7" placeholder="#8B7BFF">
+      </div>
+      <div class="hint" data-i18n="hintColor">Mã màu hex chuẩn 6 ký tự (#RRGGBB).</div>
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblRepoIcon">Repository Icon</label>
+       <button class="remove-field" data-remove="repoIcon" type="button">×</button>
+      </div>
+      <input id="repoIcon" value="assets/repository-icon.png" placeholder="assets/icon.png">
+      <div class="hint" data-i18n="hintRepoIcon">Đường dẫn hoặc URL icon repo.</div>
+     </div>
+    </div>
+    <div class="ios-action-bar">
      <button class="btn primary wide" id="createRepo" type="button" data-i18n="btnCreateRepo">✦ Create Repository</button>
-    </section>
+    </div>
+   </section>
 
-    <!-- PACKAGE FORM -->
-    <section class="panel hidden" id="packagePanel">
-     <div class="panel-head">
-      <div>
-       <h2 id="packageHeading" data-i18n="pkgHeading">Create Package</h2>
-       <p data-i18n="pkgSub">Nhập dữ liệu cho package.</p>
-      </div>
-      <span class="step">02</span>
+   <!-- PACKAGE FORM -->
+   <section class="ios-section hidden" id="packagePanel">
+    <div class="ios-section-title">
+     <span id="packageHeading" data-i18n="pkgHeading">Create Package</span>
+     <span class="ios-badge">02</span>
+    </div>
+    <div class="ios-group" id="packageFields">
+     <div class="ios-row">
+      <div class="ios-row-top"><label data-i18n="lblPkgId">Package Identifier *</label></div>
+      <input id="pId" placeholder="ios-18-wall">
      </div>
-     <div class="grid" id="packageFields">
-      <div class="field full">
-       <div class="field-top"><label data-i18n="lblPkgId">Package Identifier *</label></div>
-       <input id="pId" placeholder="ios-18-wall">
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblKind">Kind</label>
+       <button class="remove-field" data-remove="pKind" type="button">×</button>
       </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblKind">Kind</label>
-        <button class="remove-field" data-remove="pKind" type="button">×</button>
-       </div>
-       <input id="pKind" placeholder="wallpaper">
-       <div class="hint" data-i18n="hintKind">Tự động chuyển sang chữ thường.</div>
-      </div>
-      <div class="field">
-       <div class="field-top"><label data-i18n="lblPkgName">Package Name *</label></div>
-       <input id="pName" placeholder="iOS 18 Wallpaper">
-      </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblAuthor">Author</label>
-        <button class="remove-field" data-remove="pAuthor" type="button">×</button>
-       </div>
-       <input id="pAuthor" placeholder="Author">
-      </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblVersion">Version</label>
-        <button class="remove-field" data-remove="pVersion" type="button">×</button>
-       </div>
-       <input id="pVersion" value="1.0.0" placeholder="1.0.0">
-      </div>
-      <div class="field full">
-       <div class="field-top">
-        <label data-i18n="lblSummary">Summary</label>
-        <button class="remove-field" data-remove="pSummary" type="button">×</button>
-       </div>
-       <input id="pSummary" placeholder="Short summary">
-      </div>
-      <div class="field full">
-       <div class="field-top">
-        <label data-i18n="lblDesc">Description</label>
-        <button class="remove-field" data-remove="pDescription" type="button">×</button>
-       </div>
-       <textarea id="pDescription" placeholder="Detailed description..."></textarea>
-      </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblCategory">Category</label>
-        <button class="remove-field" data-remove="pCategory" type="button">×</button>
-       </div>
-       <input id="pCategory" placeholder="Apple">
-       <div class="hint" data-i18n="hintCategory">Tự động thêm vào tags.</div>
-      </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblTags">Tags</label>
-        <button class="remove-field" data-remove="pTags" type="button">×</button>
-       </div>
-       <textarea id="pTags" placeholder="Apple&#10;Wallpaper"></textarea>
-       <div class="hint" data-i18n="hintTags">Mỗi tag một dòng.</div>
-      </div>
-      <div class="field full">
-       <div class="field-top">
-        <label data-i18n="lblPkgIcon">Package Icon</label>
-        <button class="remove-field" data-remove="pIcon" type="button">×</button>
-       </div>
-       <input id="pIcon" placeholder="https://.../icon.png">
-      </div>
-      <div class="field full">
-       <div class="field-top">
-        <label data-i18n="lblScreenshots">Screenshots</label>
-        <button class="remove-field" data-remove="pScreenshots" type="button">×</button>
-       </div>
-       <textarea id="pScreenshots" placeholder="https://.../shot1.png"></textarea>
-       <div class="hint" data-i18n="hintScreenshots">Mỗi URL một dòng.</div>
-      </div>
+      <input id="pKind" placeholder="wallpaper">
+      <div class="hint" data-i18n="hintKind">Tự động chuyển sang chữ thường.</div>
      </div>
+     <div class="ios-row">
+      <div class="ios-row-top"><label data-i18n="lblPkgName">Package Name *</label></div>
+      <input id="pName" placeholder="iOS 18 Wallpaper">
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblAuthor">Author</label>
+       <button class="remove-field" data-remove="pAuthor" type="button">×</button>
+      </div>
+      <input id="pAuthor" placeholder="Author">
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblVersion">Version</label>
+       <button class="remove-field" data-remove="pVersion" type="button">×</button>
+      </div>
+      <input id="pVersion" value="1.0.0" placeholder="1.0.0">
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblSummary">Summary</label>
+       <button class="remove-field" data-remove="pSummary" type="button">×</button>
+      </div>
+      <input id="pSummary" placeholder="Short summary">
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblDesc">Description</label>
+       <button class="remove-field" data-remove="pDescription" type="button">×</button>
+      </div>
+      <textarea id="pDescription" placeholder="Detailed description..."></textarea>
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblCategory">Category</label>
+       <button class="remove-field" data-remove="pCategory" type="button">×</button>
+      </div>
+      <input id="pCategory" placeholder="Apple">
+      <div class="hint" data-i18n="hintCategory">Tự động thêm vào tags.</div>
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblTags">Tags</label>
+       <button class="remove-field" data-remove="pTags" type="button">×</button>
+      </div>
+      <textarea id="pTags" placeholder="Apple&#10;Wallpaper"></textarea>
+      <div class="hint" data-i18n="hintTags">Mỗi tag một dòng.</div>
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblPkgIcon">Package Icon</label>
+       <button class="remove-field" data-remove="pIcon" type="button">×</button>
+      </div>
+      <input id="pIcon" placeholder="https://.../icon.png">
+     </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblScreenshots">Screenshots</label>
+       <button class="remove-field" data-remove="pScreenshots" type="button">×</button>
+      </div>
+      <textarea id="pScreenshots" placeholder="https://.../shot1.png"></textarea>
+      <div class="hint" data-i18n="hintScreenshots">Mỗi URL một dòng.</div>
+     </div>
+    </div>
 
-     <hr class="divider">
-
-     <div class="panel-head">
-      <div>
-       <h2 data-i18n="distHeading">Distribution</h2>
-       <p data-i18n="distSub">Gói tải, mã băm và ngày phát hành.</p>
+    <div class="ios-section-title" style="margin-top:8px">
+     <span data-i18n="distHeading">Distribution</span>
+     <span class="ios-badge">FILE</span>
+    </div>
+    <div class="ios-group">
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblDownload">Download Path</label>
+       <button class="remove-field" data-remove="pDownload" type="button">×</button>
       </div>
+      <input id="pDownload" placeholder="packages/package.tendies">
      </div>
-     <div class="grid">
-      <div class="field full">
-       <div class="field-top">
-        <label data-i18n="lblDownload">Download Path</label>
-        <button class="remove-field" data-remove="pDownload" type="button">×</button>
-       </div>
-       <input id="pDownload" placeholder="packages/package.tendies">
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblSha">SHA256</label>
+       <button class="remove-field" data-remove="pSha" type="button">×</button>
       </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblSha">SHA256</label>
-        <button class="remove-field" data-remove="pSha" type="button">×</button>
-       </div>
-       <input id="pSha" placeholder="SHA256">
-      </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblSize">Size (bytes)</label>
-        <button class="remove-field" data-remove="pSize" type="button">×</button>
-       </div>
-       <input id="pSize" type="number" placeholder="12587406">
-      </div>
-      <div class="field">
-       <div class="field-top">
-        <label data-i18n="lblDate">Published Date</label>
-        <button class="remove-field" data-remove="pDate" type="button">×</button>
-       </div>
-       <input id="pDate" type="date">
-      </div>
+      <input id="pSha" placeholder="SHA256">
      </div>
-
-     <hr class="divider">
-
-     <div class="panel-head">
-      <div>
-       <h2 data-i18n="osHeading">Supported OS</h2>
-       <p data-i18n="osSub">Chỉ iOS 27 mới có ô nhập build (nhấn Enter xuống dòng để thêm).</p>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblSize">Size (bytes)</label>
+       <button class="remove-field" data-remove="pSize" type="button">×</button>
       </div>
-      <span class="step">iOS</span>
+      <input id="pSize" type="number" placeholder="12587406">
      </div>
+     <div class="ios-row">
+      <div class="ios-row-top">
+       <label data-i18n="lblDate">Published Date</label>
+       <button class="remove-field" data-remove="pDate" type="button">×</button>
+      </div>
+      <input id="pDate" type="date">
+     </div>
+    </div>
+
+    <div class="ios-section-title" style="margin-top:8px">
+     <span data-i18n="osHeading">Supported OS</span>
+     <span class="ios-badge">iOS</span>
+    </div>
+    <div class="ios-group">
      <div id="osRows"></div>
-     <button class="btn light" type="button" id="addOS" data-i18n="btnAddOS">+ Add OS Range</button>
-
      <div class="checks">
       <label><input type="checkbox" id="pFeatured"> <span data-i18n="lblFeatured">Featured</span></label>
       <label><input type="checkbox" id="pPrivate"> <span data-i18n="lblPrivate">Is Private</span></label>
      </div>
+    </div>
 
-     <hr class="divider">
+    <div class="ios-action-bar">
+     <button class="btn light wide" type="button" id="addOS" data-i18n="btnAddOS">+ Add OS Range</button>
      <button class="btn primary wide" id="createPackage" type="button" data-i18n="btnCreatePkg">✦ Create Package</button>
-     <button class="btn outline wide hidden" id="cancelEdit" type="button" style="margin-top:4px" data-i18n="btnCancelEdit">Cancel Editing</button>
-    </section>
+     <button class="btn outline wide hidden" id="cancelEdit" type="button" data-i18n="btnCancelEdit">Cancel Editing</button>
+    </div>
+   </section>
 
-    <!-- PACKAGE MANAGER -->
-    <section class="panel hidden" id="managePanel">
-     <div class="panel-head">
-      <div>
-       <h2 data-i18n="mgrHeading">Package Manager</h2>
-       <p data-i18n="mgrSub">Danh sách package trong repo.</p>
-      </div>
-      <span class="step" id="packageCount">0 PACKAGES</span>
-     </div>
-     <div id="packageList">
-      <div class="empty" data-i18n="emptyPkg">Chưa có package.</div>
-     </div>
-     <hr class="divider">
+   <!-- PACKAGE MANAGER -->
+   <section class="ios-section hidden" id="managePanel">
+    <div class="ios-section-title">
+     <span data-i18n="mgrHeading">Package Manager</span>
+     <span class="ios-badge" id="packageCount">0 PACKAGES</span>
+    </div>
+    <div class="ios-group" id="packageList">
+     <div class="empty" data-i18n="emptyPkg">Chưa có package.</div>
+    </div>
+    <div class="ios-action-bar">
      <button class="btn primary wide" id="nextPackage" type="button">+ Create Package 1</button>
-     <button class="btn outline wide" id="backToRepo" type="button" style="margin-top:4px" data-i18n="btnEditRepo">Edit Repository</button>
-    </section>
-   </div>
+     <button class="btn outline wide" id="backToRepo" type="button" data-i18n="btnEditRepo">Edit Repository</button>
+    </div>
+   </section>
 
    <!-- JSON PREVIEW -->
-   <aside>
-    <section class="panel json-panel">
-     <div class="json-head">
-      <h2 data-i18n="previewHeading">JSON Preview</h2>
-      <span class="live">● LIVE</span>
-     </div>
-     <div class="repo-preview">
-      <div class="repo-info">
+   <section class="ios-section" id="previewSection">
+    <div class="ios-section-title">
+     <span data-i18n="previewHeading">JSON Preview</span>
+     <span class="live">● LIVE</span>
+    </div>
+    <div class="ios-group">
+     <div class="repo-strip">
+      <div class="repo-meta">
        <div class="repo-icon" id="previewIcon">
         <img src="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png" alt="Logo">
        </div>
@@ -870,27 +805,22 @@ textarea{
         <small id="previewId">com.yangjiii.3105</small>
        </div>
       </div>
-      <div class="stats">
-       <div class="stat">
-        <strong id="statPackages">0</strong>
-        <span data-i18n="statPkg">PACKAGES</span>
-       </div>
-       <div class="stat">
-        <strong>1</strong>
-        <span data-i18n="statSchema">SCHEMA</span>
-       </div>
+      <div class="mini-pills">
+       <span class="pill"><span id="statPackages">0</span> PKG</span>
+       <span class="pill">S1</span>
       </div>
      </div>
      <div class="json-code" id="jsonOutput"></div>
-     <div class="json-label">JSON · UTF-8</div>
-     <hr class="divider">
+     <div class="json-foot">JSON · UTF-8</div>
+    </div>
+    <div class="ios-action-bar">
      <button class="btn dark wide" id="copyJSON" type="button" data-i18n="btnCopy">▣ Copy JSON</button>
-     <button class="btn light wide" id="downloadJSON" type="button" style="margin-top:4px" data-i18n="btnDlRepo">↓ Download repo.json</button>
-     <button class="btn outline wide" id="downloadPackages" type="button" style="margin-top:4px" data-i18n="btnDlPkg">↓ Download packages.json</button>
-    </section>
-   </aside>
-  </div>
- </main>
+     <button class="btn light wide" id="downloadJSON" type="button" data-i18n="btnDlRepo">↓ Download repo.json</button>
+     <button class="btn outline wide" id="downloadPackages" type="button" data-i18n="btnDlPkg">↓ Download packages.json</button>
+    </div>
+   </section>
+  </main>
+ </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -899,6 +829,16 @@ textarea{
 "use strict";
 const $=id=>document.getElementById(id);
 const APP_LOGO="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png";
+
+/* Keep scaled shell margin synced so there is no extra blank space at the bottom */
+function syncScaleHeight(){
+ const shell=$("iosShell");
+ const wrap=shell.parentElement;
+ const cs=getComputedStyle(document.documentElement);
+ const scale=parseFloat(cs.getPropertyValue("--ios-scale"))||1;
+ const rawH=shell.scrollHeight;
+ wrap.style.height=Math.ceil(rawH*scale+24)+"px";
+}
 
 /* Sakura blurred backdrop */
 (function initSakuraBg(){
@@ -959,12 +899,11 @@ let hiddenPackageFields=new Set();
 const i18n={
  vi:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"Repo Tool · v4.1",
+  headerSub:"iOS · v4.2",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
-  heroDesc:"Tạo repo và package scale gọn, kính mờ tối đồng bộ, xuất đúng chuẩn JSON.",
+  heroDesc:"Tạo repo và package theo định dạng iOS, xuất đúng chuẩn JSON.",
   repoHeading:"Repository Information",
-  repoSub:"Thông tin cơ bản của kho.",
   lblRepoId:"Repository Identifier *",
   lblRepoName:"Repository Name *",
   lblRepoDesc:"Description",
@@ -975,7 +914,6 @@ const i18n={
   btnCreateRepo:"✦ Create Repository",
   btnRepoUpdated:"✓ Repository Updated",
   pkgHeading:"Create Package",
-  pkgSub:"Nhập dữ liệu cho package.",
   lblPkgId:"Package Identifier *",
   lblKind:"Kind",
   hintKind:"Tự động chuyển sang chữ thường.",
@@ -992,25 +930,20 @@ const i18n={
   lblScreenshots:"Screenshots",
   hintScreenshots:"Mỗi URL một dòng.",
   distHeading:"Distribution",
-  distSub:"Gói tải, mã băm và ngày phát hành.",
   lblDownload:"Download Path",
   lblSha:"SHA256",
   lblSize:"Size (bytes)",
   lblDate:"Published Date",
   osHeading:"Supported OS",
-  osSub:"Chỉ iOS 27 mới có ô nhập build (nhấn Enter xuống dòng để thêm).",
   btnAddOS:"+ Add OS Range",
   lblFeatured:"Featured",
   lblPrivate:"Is Private",
   btnCreatePkg:"✦ Create Package",
   btnCancelEdit:"Cancel Editing",
   mgrHeading:"Package Manager",
-  mgrSub:"Danh sách package trong repo.",
   emptyPkg:"Chưa có package.",
   btnEditRepo:"Edit Repository",
   previewHeading:"JSON Preview",
-  statPkg:"PACKAGES",
-  statSchema:"SCHEMA",
   btnCopy:"▣ Copy JSON",
   btnDlRepo:"↓ Download repo.json",
   btnDlPkg:"↓ Download packages.json",
@@ -1021,12 +954,11 @@ const i18n={
  },
  en:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"Repo Tool · v4.1",
+  headerSub:"iOS · v4.2",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
-  heroDesc:"Scaled dark glass UI for creating repos and packages with valid JSON.",
+  heroDesc:"iPhone-scaled dark glass UI for creating repos and packages with valid JSON.",
   repoHeading:"Repository Information",
-  repoSub:"Basic repository details.",
   lblRepoId:"Repository Identifier *",
   lblRepoName:"Repository Name *",
   lblRepoDesc:"Description",
@@ -1037,7 +969,6 @@ const i18n={
   btnCreateRepo:"✦ Create Repository",
   btnRepoUpdated:"✓ Repository Updated",
   pkgHeading:"Create Package",
-  pkgSub:"Enter package metadata.",
   lblPkgId:"Package Identifier *",
   lblKind:"Kind",
   hintKind:"Automatically converted to lowercase.",
@@ -1054,25 +985,20 @@ const i18n={
   lblScreenshots:"Screenshots",
   hintScreenshots:"One URL per line.",
   distHeading:"Distribution",
-  distSub:"Download package, hash, and publish date.",
   lblDownload:"Download Path",
   lblSha:"SHA256",
   lblSize:"Size (bytes)",
   lblDate:"Published Date",
   osHeading:"Supported OS",
-  osSub:"Only iOS 27 has a build input box (press Enter for a new line).",
   btnAddOS:"+ Add OS Range",
   lblFeatured:"Featured",
   lblPrivate:"Is Private",
   btnCreatePkg:"✦ Create Package",
   btnCancelEdit:"Cancel Editing",
   mgrHeading:"Package Manager",
-  mgrSub:"Packages in this repository.",
   emptyPkg:"No packages yet.",
   btnEditRepo:"Edit Repository",
   previewHeading:"JSON Preview",
-  statPkg:"PACKAGES",
-  statSchema:"SCHEMA",
   btnCopy:"▣ Copy JSON",
   btnDlRepo:"↓ Download repo.json",
   btnDlPkg:"↓ Download packages.json",
@@ -1103,6 +1029,7 @@ function applyLanguage(){
   if(ta)ta.placeholder=t("osBuildPlaceholder");
  });
  renderPackages();
+ syncScaleHeight();
 }
 
 $("langToggle").onclick=()=>{
@@ -1262,11 +1189,13 @@ function addOS(min="",max="",builds="",forceBuilds=false){
    row.classList.remove("has-builds");
    row.querySelector(".build-col").remove();
   }
+  syncScaleHeight();
  }
 
  row.querySelector(".remove-os").onclick=()=>{
   row.remove();
   updateJSON();
+  syncScaleHeight();
  };
  row.querySelector(".min").addEventListener("input",()=>{
   syncBuildsVisibility();
@@ -1282,6 +1211,7 @@ function addOS(min="",max="",builds="",forceBuilds=false){
  }
  $("osRows").appendChild(row);
  updateJSON();
+ syncScaleHeight();
 }
 
 $("addOS").onclick=()=>addOS("","","",false);
@@ -1374,6 +1304,7 @@ function updateJSON(){
   preview.innerHTML="";
   preview.appendChild(img);
  }
+ syncScaleHeight();
 }
 
 function renderPackages(){
@@ -1454,7 +1385,7 @@ function resetPackageForm(){
  $("pDate").value=new Date().toISOString().slice(0,10);
 
  hiddenPackageFields.clear();
- document.querySelectorAll("#packagePanel .field").forEach(el=>el.classList.remove("hidden"));
+ document.querySelectorAll("#packagePanel .ios-row").forEach(el=>el.classList.remove("hidden"));
 
  loadDefaultOSRows();
 
@@ -1462,6 +1393,7 @@ function resetPackageForm(){
  $("cancelEdit").classList.add("hidden");
  $("createPackage").textContent=t("btnCreatePkg");
  $("packageHeading").textContent=t("pkgHeading");
+ syncScaleHeight();
 }
 
 function editPackage(index){
@@ -1503,6 +1435,7 @@ function editPackage(index){
  $("packageHeading").textContent=lang==="vi"?"Sửa Package":"Edit Package";
  $("cancelEdit").classList.remove("hidden");
  $("packagePanel").scrollIntoView({behavior:"smooth"});
+ syncScaleHeight();
 }
 
 $("createRepo").onclick=()=>{
@@ -1559,7 +1492,7 @@ document.querySelectorAll("[data-remove]").forEach(button=>{
  button.addEventListener("click",()=>{
   const id=button.dataset.remove;
   const isRepo=id.startsWith("repo");
-  const container=button.closest(".field");
+  const container=button.closest(".ios-row");
   if(isRepo){
    const key=id==="repoDesc"?"description":id==="repoColor"?"accentColor":"icon";
    hiddenRepoFields.add(key);
@@ -1616,6 +1549,7 @@ $("downloadPackages").onclick=()=>{
  $(id).addEventListener("change",updateJSON);
 });
 
+window.addEventListener("resize",syncScaleHeight);
 $("pDate").value=new Date().toISOString().slice(0,10);
 loadDefaultOSRows();
 applyLanguage();
