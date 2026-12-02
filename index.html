@@ -650,7 +650,7 @@ textarea{
     <span data-i18n="brandTitle">3105 Repo Creator</span>
    </div>
    <div class="header-right">
-    <span class="header-sub" data-i18n="headerSub">iOS · v5.5</span>
+    <span class="header-sub" data-i18n="headerSub">iOS · v5.6</span>
     <button class="lang-btn" id="langToggle" type="button">EN</button>
    </div>
   </header>
@@ -707,7 +707,7 @@ textarea{
     <div class="ios-action-bar">
      <button class="btn primary wide" id="createRepo" type="button" data-i18n="btnCreateRepo">✦ Create Repository</button>
      <button class="btn light wide" id="importJSONBtn" type="button" data-i18n="btnImportJSON">⇡ Nhập file (.json / .txt)</button>
-     <input type="file" id="jsonFileInput" accept=".json,.txt,application/json,text/plain" class="hidden">
+     <input type="file" id="jsonFileInput" accept="*/*" class="hidden">
     </div>
    </section>
 
@@ -928,7 +928,7 @@ let hiddenPackageFields=new Set();
 const i18n={
  vi:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v5.5",
+  headerSub:"iOS · v5.6",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"Tạo repo và package theo định dạng iOS, xuất đúng chuẩn JSON.",
@@ -984,7 +984,7 @@ const i18n={
  },
  en:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v5.5",
+  headerSub:"iOS · v5.6",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"iPhone-scaled dark glass UI for creating repos and packages with valid JSON.",
@@ -1073,7 +1073,7 @@ function toast(message){
  el.textContent=message;
  el.classList.add("show");
  clearTimeout(window._toast);
- window._toast=setTimeout(()=>el.classList.remove("show"),2600);
+ window._toast=setTimeout(()=>el.classList.remove("show"),2200);
 }
 
 function escapeHTML(value){
@@ -1515,90 +1515,52 @@ function editPackage(index){
  syncScaleHeight();
 }
 
-/* Relaxed JSON-like repair outside string literals when standard JSON.parse fails */
-function repairOutsideStrings(src){
- let out="";
- let inStr=false;
- let quote="";
- let esc=false;
-
- for(let i=0;i<src.length;i++){
-  const ch=src[i];
-  const next=src[i+1];
-
-  if(inStr){
-   out+=ch;
-   if(esc){
-    esc=false;
-   }else if(ch==="\\"){
-    esc=true;
-   }else if(ch===quote){
-    inStr=false;
-    quote="";
-   }
-   continue;
-  }
-
-  if(ch==='"' || ch==="'"){
-   inStr=true;
-   quote=ch;
-   out+='"';
-   continue;
-  }
-
-  // Skip // line comments outside strings
-  if(ch==="/" && next==="/"){
-   while(i<src.length && src[i]!=="\n")i++;
-   out+="\n";
-   continue;
-  }
-
-  // Skip /* ... */ block comments outside strings
-  if(ch==="/" && next==="*"){
-   i+=2;
-   while(i<src.length && !(src[i]==="*" && src[i+1]==="/"))i++;
-   i++;
-   continue;
-  }
-
-  out+=ch;
- }
-
- // Quote unquoted object keys: { key: ... or , key: ...
- out=out.replace(/([{\[,]\s*)([A-Za-z_$][A-Za-z0-9_$-]*)\s*:/g,'$1"$2":');
- // Remove trailing commas before } or ]
- out=out.replace(/,\s*([}\]])/g,"$1");
- return out;
-}
-
-function parseJSONText(raw){
+/* Read JSON without validation/blocking */
+function readRawJSON(raw){
  const text=String(raw||"").replace(/^\uFEFF/,"").trim();
- if(!text)throw new Error("EMPTY");
+ if(!text)return {};
  try{
-  return JSON.parse(text);
+  const obj=JSON.parse(text);
+  return obj && typeof obj==="object" ? obj : {};
  }catch(_){
-  const repaired=repairOutsideStrings(text);
-  return JSON.parse(repaired);
+  // Fallback: extract key/value pairs loosely if raw text isn't strict JSON
+  const out={};
+  const strMatches=[...text.matchAll(/"([^"]+)"\s*:\s*"((?:\\.|[^"\\])*)"/g)];
+  for(const m of strMatches){
+   try{out[m[1]]=JSON.parse('"'+m[2]+'"');}catch(e){out[m[1]]=m[2];}
+  }
+  const numMatches=[...text.matchAll(/"([^"]+)"\s*:\s*(-?\d+(?:\.\d+)?)/g)];
+  for(const m of numMatches){
+   if(!(m[1] in out))out[m[1]]=Number(m[2]);
+  }
+  const pkgIdx=text.indexOf('"packages"');
+  if(pkgIdx!==-1){
+   const arrStart=text.indexOf("[",pkgIdx);
+   if(arrStart!==-1){
+    let depth=0,inStr=false,esc=false,end=-1;
+    for(let i=arrStart;i<text.length;i++){
+     const c=text[i];
+     if(inStr){
+      if(esc)esc=false;
+      else if(c==="\\")esc=true;
+      else if(c==='"')inStr=false;
+     }else{
+      if(c==='"')inStr=true;
+      else if(c==="[")depth++;
+      else if(c==="]"){depth--;if(depth===0){end=i;break;}}
+     }
+    }
+    if(end!==-1){
+     const arrSlice=text.slice(arrStart,end+1).replace(/,\s*([}\]])/g,"$1");
+     try{out.packages=JSON.parse(arrSlice);}catch(e){}
+    }
+   }
+  }
+  return out;
  }
-}
-
-/* Only allow opening when valid JSON has schemaVersion === 1 */
-function hasSchemaVersion1(parsed){
- if(!parsed || typeof parsed!=="object" || Array.isArray(parsed))return false;
- const sv=parsed.schemaVersion !== undefined ? parsed.schemaVersion : parsed.schemaversion;
- return Number(sv) === 1;
 }
 
 function applyImportedJSON(parsed){
- if(!hasSchemaVersion1(parsed)){
-  toast(
-   lang==="vi"
-    ? "File không có schemaVersion: 1"
-    : "Missing schemaVersion: 1"
-  );
-  return;
- }
-
  if(parsed.identifier!==undefined)$("repoId").value=String(parsed.identifier);
  if(parsed.name!==undefined)$("repoName").value=String(parsed.name);
 
@@ -1636,8 +1598,8 @@ function applyImportedJSON(parsed){
  $("managePanel").scrollIntoView({behavior:"smooth"});
  toast(
   lang==="vi"
-   ? `Đã mở · ${packages.length} package`
-   : `Opened · ${packages.length} package${packages.length===1?"":"s"}`
+   ? `Đã nạp · ${packages.length} package`
+   : `Loaded · ${packages.length} package${packages.length===1?"":"s"}`
  );
 }
 
@@ -1649,23 +1611,10 @@ $("importJSONBtn").onclick=()=>{
 $("jsonFileInput").addEventListener("change",e=>{
  const file=e.target.files && e.target.files[0];
  if(!file)return;
- const ext=(file.name.split(".").pop()||"").toLowerCase();
- if(ext!=="json" && ext!=="txt"){
-  toast(lang==="vi"?"Chỉ hỗ trợ file .json hoặc .txt":"Only .json or .txt allowed");
-  e.target.value="";
-  return;
- }
  const reader=new FileReader();
  reader.onload=()=>{
-  try{
-   const parsed=parseJSONText(reader.result);
-   applyImportedJSON(parsed);
-  }catch(err){
-   const msg=err && err.message==="EMPTY"
-    ? (lang==="vi"?"File rỗng":"Empty file")
-    : (lang==="vi"?"Lỗi cú pháp JSON: "+(err.message||""):"JSON syntax error: "+(err.message||""));
-   toast(msg);
-  }
+  const parsed=readRawJSON(reader.result);
+  applyImportedJSON(parsed);
   e.target.value="";
  };
  reader.onerror=()=>{
