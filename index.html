@@ -2,403 +2,620 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f6fa">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#f6f5fa">
 <title>3105 Repo Creator</title>
 <style>
 :root{
- --bg:#f7f6fa;
- --card:#fff;
- --ink:#292631;
- --muted:#898592;
+ --bg:#f6f5fa;
+ --card:#ffffff;
+ --ink:#26232e;
+ --muted:#7f7a8a;
  --accent:#c9a3e3;
- --line:#ece9f0;
- --soft:#f5f0f8;
- --green:#579a76;
- --shadow:0 12px 35px #30203d09;
+ --accent-ink:#2f1e3a;
+ --line:#eae6f0;
+ --soft:#f4eff8;
+ --green:#4c8e6b;
+ --shadow:0 8px 24px rgba(38,24,52,.04);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{
  margin:0;
  background:var(--bg);
  color:var(--ink);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+ font-size:14px;
+ line-height:1.45;
+ overflow-x:hidden;
 }
-button,input,textarea,select{font:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 header{
- height:66px;
- background:#ffffffed;
+ height:56px;
+ background:rgba(255,255,255,.92);
  border-bottom:1px solid var(--line);
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:0 max(calc((100% - 1180px)/2),18px);
+ gap:8px;
+ padding:0 16px;
  position:sticky;
  top:0;
- z-index:10;
- backdrop-filter:blur(18px);
+ z-index:20;
+ backdrop-filter:blur(14px);
 }
 .brand{
  display:flex;
  align-items:center;
- gap:10px;
- font-weight:850;
- font-size:14px;
+ gap:8px;
+ font-weight:800;
+ font-size:13px;
+ white-space:nowrap;
 }
 .logo{
- width:36px;
- height:36px;
- background:#c9a3e3;
- border-radius:12px;
+ width:28px;
+ height:28px;
+ border-radius:9px;
+ background:var(--accent);
+ color:#fff;
+ font-size:11px;
+ font-weight:900;
  display:grid;
  place-items:center;
- color:white;
- font-weight:900;
 }
-.header-sub{font-size:11px;color:var(--muted)}
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+.header-sub{
+ font-size:11px;
+ color:var(--muted);
+}
+.lang-btn{
+ border:1px solid var(--line);
+ background:var(--soft);
+ color:#6a4f7c;
+ border-radius:8px;
+ padding:5px 9px;
+ font-size:11px;
+ font-weight:750;
+ line-height:1.2;
+}
 main{
- max-width:1180px;
- margin:36px auto;
- padding:0 18px 80px;
+ max-width:1120px;
+ margin:20px auto 0;
+ padding:0 16px 64px;
 }
-.hero{margin-bottom:28px}
+.hero{
+ margin-bottom:18px;
+}
 .eyebrow{
  font-size:10px;
- letter-spacing:2px;
- color:#9875ae;
- font-weight:850;
+ font-weight:800;
+ letter-spacing:1.4px;
+ color:#8f6ca3;
+ text-transform:uppercase;
 }
 h1{
- font-size:36px;
- letter-spacing:-1.7px;
- margin:9px 0 8px;
+ font-size:24px;
+ letter-spacing:-.6px;
+ margin:4px 0 4px;
+ line-height:1.2;
 }
 .hero p{
- font-size:13px;
- color:var(--muted);
- line-height:1.8;
  margin:0;
+ font-size:12.5px;
+ color:var(--muted);
 }
 .layout{
  display:grid;
- grid-template-columns:minmax(0,1fr) 370px;
- gap:20px;
+ grid-template-columns:minmax(0,1fr) 356px;
+ gap:16px;
  align-items:start;
 }
 .panel{
- background:white;
+ background:var(--card);
  border:1px solid var(--line);
- border-radius:19px;
- padding:22px;
- margin-bottom:17px;
+ border-radius:15px;
+ padding:16px;
+ margin-bottom:14px;
  box-shadow:var(--shadow);
 }
 .panel-head{
  display:flex;
  justify-content:space-between;
- align-items:center;
+ align-items:flex-start;
  gap:10px;
- margin-bottom:21px;
+ margin-bottom:14px;
 }
 .panel-head h2{
- font-size:16px;
  margin:0;
- letter-spacing:-.3px;
+ font-size:14.5px;
+ font-weight:800;
+ letter-spacing:-.2px;
 }
 .panel-head p{
- font-size:11px;
+ margin:2px 0 0;
+ font-size:11.5px;
  color:var(--muted);
- margin:5px 0 0;
 }
 .step{
  background:var(--soft);
- color:#8b6ba0;
- border-radius:30px;
- padding:7px 11px;
+ color:#7c5d91;
+ border-radius:999px;
+ padding:4px 9px;
  font-size:10px;
- font-weight:850;
+ font-weight:800;
  white-space:nowrap;
 }
 .grid{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:0 14px;
+ gap:0 12px;
 }
-.field{min-width:0;margin-bottom:16px}
-.field.full{grid-column:1/-1}
+.field{
+ min-width:0;
+ margin-bottom:12px;
+}
+.field.full{
+ grid-column:1/-1;
+}
 .field-top{
  display:flex;
  align-items:center;
  justify-content:space-between;
- margin-bottom:7px;
- gap:8px;
+ gap:6px;
+ margin-bottom:5px;
 }
-label{font-size:12px;font-weight:750}
+label{
+ font-size:11.5px;
+ font-weight:700;
+}
 .hint{
- font-size:10px;
+ font-size:10.5px;
  color:var(--muted);
- margin-top:6px;
- line-height:1.6;
+ margin-top:4px;
+ line-height:1.4;
 }
 input,textarea,select{
  display:block;
  width:100%;
  min-width:0;
  border:1px solid var(--line);
- border-radius:10px;
- background:white;
- padding:11px 12px;
+ border-radius:9px;
+ background:#fff;
+ padding:8px 10px;
  font-size:13px;
- color:var(--ink);
  outline:none;
- transition:border .2s,box-shadow .2s;
+ transition:border-color .15s,box-shadow .15s;
 }
 input:focus,textarea:focus,select:focus{
- border-color:#b994d1;
- box-shadow:0 0 0 3px #c9a3e31c;
+ border-color:#b892d1;
+ box-shadow:0 0 0 3px rgba(201,163,227,.18);
 }
 textarea{
  resize:vertical;
- min-height:76px;
- line-height:1.6;
+ min-height:64px;
+ line-height:1.45;
+}
+.color-box{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+.color-picker{
+ width:42px;
+ height:34px;
+ padding:2px;
+ flex-shrink:0;
+ border-radius:8px;
+}
+.color-hex{
+ flex:1;
+ font-family:"SFMono-Regular",Consolas,monospace;
+ font-size:12px;
+ text-transform:uppercase;
 }
 .remove-field{
  flex-shrink:0;
- width:24px;
- height:24px;
- border:1px solid #ece9f0;
- border-radius:7px;
- background:#f7f6f8;
- color:#292631;
- font-size:17px;
+ width:20px;
+ height:20px;
+ border:1px solid var(--line);
+ border-radius:6px;
+ background:#f7f5fa;
+ color:var(--muted);
+ font-size:14px;
  line-height:1;
  display:grid;
  place-items:center;
- transition:.2s;
 }
 .remove-field:hover,.remove-os:hover{
- background:#eae7ed;
- transform:scale(1.06);
+ background:#ece8f2;
+ color:var(--ink);
 }
 .btn{
  border:0;
- border-radius:10px;
- padding:12px 15px;
+ border-radius:9px;
+ padding:9px 12px;
  font-size:12px;
- font-weight:780;
+ font-weight:750;
  display:inline-flex;
  align-items:center;
  justify-content:center;
- gap:7px;
- transition:transform .2s,background .2s;
+ gap:6px;
+ transition:background .15s,opacity .15s;
 }
-.btn:hover{transform:translateY(-1px)}
-.primary{background:var(--accent);color:#34233d}
-.primary:hover{background:#bd91dc}
-.dark{background:#292631;color:white}
-.light{background:var(--soft);color:#795c8d}
-.outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.btn:active{opacity:.88}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.primary:hover{background:#bc91da}
+.dark{background:#26232e;color:#fff}
+.dark:hover{background:#34303f}
+.light{background:var(--soft);color:#6e5082}
+.light:hover{background:#ece3f4}
+.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.outline:hover{background:#faf9fc}
 .wide{width:100%}
 .hidden{display:none!important}
-.divider{border:0;border-top:1px solid var(--line);margin:21px 0}
-.repo-preview{
- background:linear-gradient(135deg,#f8f2fc,#fff);
- border:1px solid #eee7f3;
- border-radius:14px;
- padding:15px;
- margin-bottom:14px;
+.divider{
+ border:0;
+ border-top:1px solid var(--line);
+ margin:14px 0;
 }
-.repo-info{display:flex;gap:11px;align-items:center;min-width:0}
+.repo-preview{
+ background:var(--soft);
+ border:1px solid #e7dff0;
+ border-radius:11px;
+ padding:11px;
+ margin-bottom:11px;
+}
+.repo-info{
+ display:flex;
+ gap:9px;
+ align-items:center;
+ min-width:0;
+}
 .repo-icon{
- width:45px;
- height:45px;
+ width:36px;
+ height:36px;
  flex-shrink:0;
- border-radius:13px;
- background:#c9a3e3;
+ border-radius:9px;
+ background:var(--accent);
+ color:#fff;
+ font-size:12px;
+ font-weight:850;
  display:grid;
  place-items:center;
- color:white;
- font-weight:850;
  overflow:hidden;
 }
-.repo-icon img{width:100%;height:100%;object-fit:cover}
+.repo-icon img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
 .repo-info strong{
- font-size:13px;
  display:block;
+ font-size:12.5px;
  overflow-wrap:anywhere;
 }
 .repo-info small{
- font-size:10px;
- color:var(--muted);
  display:block;
- margin-top:4px;
+ font-size:10.5px;
+ color:var(--muted);
+ margin-top:1px;
+ overflow-wrap:anywhere;
 }
 .stats{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:9px;
- margin-top:13px;
+ gap:8px;
+ margin-top:10px;
 }
 .stat{
- background:white;
+ background:#fff;
  border:1px solid var(--line);
- padding:10px;
- border-radius:11px;
+ border-radius:8px;
+ padding:7px 9px;
 }
-.stat strong{font-size:18px;display:block}
-.stat span{font-size:9px;color:var(--muted);letter-spacing:.4px}
-.json-panel{position:sticky;top:84px}
+.stat strong{
+ display:block;
+ font-size:14px;
+ line-height:1.2;
+}
+.stat span{
+ font-size:9.5px;
+ color:var(--muted);
+ letter-spacing:.3px;
+}
+.json-panel{
+ position:sticky;
+ top:72px;
+}
 .json-head{
  display:flex;
  align-items:center;
  justify-content:space-between;
- margin-bottom:13px;
+ margin-bottom:10px;
 }
-.json-head h2{font-size:15px;margin:0}
-.live{font-size:10px;color:var(--green);font-weight:750}
+.json-head h2{
+ margin:0;
+ font-size:14px;
+ font-weight:800;
+}
+.live{
+ font-size:10px;
+ font-weight:750;
+ color:var(--green);
+}
 .json-code{
- background:#211f27;
- color:#e9e2ed;
- border-radius:12px;
- padding:15px;
- font:10.5px/1.85 "SFMono-Regular",Consolas,monospace;
+ background:#1e1c24;
+ color:#ebe5f0;
+ border-radius:10px;
+ padding:11px;
+ font:11px/1.65 "SFMono-Regular",Consolas,monospace;
  white-space:pre;
  overflow:auto;
- max-height:520px;
- min-height:170px;
+ max-height:420px;
+ min-height:150px;
 }
-.json-label{font-size:10px;color:var(--muted);margin-top:9px}
+.json-label{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:6px;
+}
 .os-row{
  display:grid;
- grid-template-columns:1fr 1fr 1.3fr 28px;
- gap:7px;
- align-items:end;
- margin-bottom:11px;
-}
-.os-row input{font-size:11px;padding:10px 8px}
-.os-row label{font-size:10px}
-.remove-os{
- width:28px;
- height:36px;
+ grid-template-columns:105px 105px minmax(0,1fr) 26px;
+ gap:8px;
+ align-items:start;
+ margin-bottom:10px;
+ padding:10px;
  border:1px solid var(--line);
- border-radius:8px;
- color:#292631;
- background:#f7f6f8;
- font-size:17px;
- transition:.2s;
+ border-radius:10px;
+ background:#fcfbfe;
+}
+.os-row label{
+ font-size:10.5px;
+ display:block;
+ margin-bottom:4px;
+ color:var(--muted);
+}
+.os-row input,.os-row textarea{
+ font-size:12px;
+ padding:7px 8px;
+}
+.os-row textarea{
+ min-height:64px;
+ resize:vertical;
+ font-family:"SFMono-Regular",Consolas,monospace;
+}
+.remove-os{
+ width:26px;
+ height:28px;
+ margin-top:18px;
+ border:1px solid var(--line);
+ border-radius:7px;
+ background:#f4f2f7;
+ color:var(--muted);
+ font-size:15px;
+ line-height:1;
+ display:grid;
+ place-items:center;
 }
 .os-presets{
  display:flex;
- gap:7px;
+ gap:6px;
  flex-wrap:wrap;
- margin:12px 0 16px;
+ margin-bottom:10px;
 }
 .preset{
  border:1px solid var(--line);
  background:#fff;
- border-radius:9px;
- padding:8px 11px;
- font-size:10px;
- color:#776584;
- transition:.2s;
+ color:#6c547d;
+ border-radius:8px;
+ padding:5px 9px;
+ font-size:11px;
+ font-weight:650;
 }
-.preset:hover{background:var(--soft);border-color:#d9c8e4}
-.checks{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
-.checks label{display:flex;align-items:center;gap:7px}
-.checks input{width:15px;height:15px;accent-color:#a97cc5}
+.preset:hover{
+ background:var(--soft);
+ border-color:#d8c6e5;
+}
+.checks{
+ display:flex;
+ gap:16px;
+ flex-wrap:wrap;
+ margin:12px 0 4px;
+}
+.checks label{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ font-size:12px;
+ cursor:pointer;
+}
+.checks input{
+ width:15px;
+ height:15px;
+ margin:0;
+ accent-color:#9e71bd;
+}
 .package-item{
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:10px;
- padding:12px;
+ gap:8px;
+ padding:10px;
  border:1px solid var(--line);
- border-radius:11px;
- margin-bottom:9px;
- transition:.2s;
+ border-radius:10px;
+ margin-bottom:8px;
 }
-.package-item:hover{border-color:#d8c8e2;transform:translateY(-1px)}
-.package-item.is-hidden{opacity:.45;background:#f5f3f7}
+.package-item.is-hidden{
+ opacity:.48;
+ background:#f6f4f9;
+}
 .package-item strong{
- font-size:12px;
  display:block;
+ font-size:12px;
  overflow-wrap:anywhere;
 }
 .package-item small{
- font-size:10px;
- color:var(--muted);
  display:block;
- margin-top:4px;
+ font-size:10.5px;
+ color:var(--muted);
+ margin-top:2px;
 }
-.package-actions{display:flex;gap:5px;flex-shrink:0}
+.package-actions{
+ display:flex;
+ gap:4px;
+ flex-shrink:0;
+}
 .mini{
  border:0;
- border-radius:8px;
- padding:8px 9px;
+ border-radius:7px;
+ padding:6px 8px;
  background:var(--soft);
+ color:#6e5082;
  font-size:11px;
- color:#765a8a;
+ font-weight:700;
 }
 .eye{
- width:32px;
- height:31px;
+ width:28px;
+ height:28px;
  border:0;
- border-radius:8px;
+ border-radius:7px;
  background:var(--soft);
- color:#85629c;
- font-size:15px;
+ color:#7c5a94;
+ font-size:13px;
+ display:grid;
+ place-items:center;
 }
 .empty{
- font-size:11px;
+ font-size:11.5px;
  color:var(--muted);
- padding:17px;
+ padding:14px;
  text-align:center;
 }
 .toast{
  position:fixed;
- bottom:22px;
+ bottom:18px;
  left:50%;
- transform:translate(-50%,15px);
- background:#292631;
- color:white;
- padding:12px 18px;
- border-radius:11px;
+ transform:translate(-50%,12px);
+ background:#26232e;
+ color:#fff;
+ padding:9px 14px;
+ border-radius:9px;
  font-size:12px;
  opacity:0;
- transition:.25s;
+ transition:.2s;
  z-index:50;
  pointer-events:none;
- box-shadow:0 8px 30px #0002;
+ max-width:90vw;
+ text-align:center;
 }
-.toast.show{opacity:1;transform:translate(-50%,0)}
-/* SCROLL ANIMATION */
-.reveal{
- opacity:0;
- transform:translateY(18px);
- transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
 }
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
- .reveal{opacity:1;transform:none}
+
+/* iPad / Tablet (601px - 1024px) */
+@media(max-width:1024px){
+ main{
+  max-width:940px;
+  padding:0 16px 56px;
+ }
+ .layout{
+  grid-template-columns:minmax(0,1fr) 310px;
+  gap:14px;
+ }
+ .os-row{
+  grid-template-columns:86px 86px minmax(0,1fr) 24px;
+  gap:6px;
+  padding:8px;
+ }
 }
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .json-panel{position:static}
-}
-@media(max-width:520px){
- main{padding:0 12px 55px;margin-top:24px}
- header{padding:0 13px}
- h1{font-size:30px}
- .panel{padding:16px;border-radius:16px}
- .grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .os-row{grid-template-columns:1fr 1fr 28px}
- .os-row .build-col{grid-column:1/3}
- .os-row .remove-os{grid-column:3;grid-row:1}
- .header-sub{font-size:9px}
+
+/* iPhone / Mobile (<= 600px) */
+@media(max-width:600px){
+ header{
+  height:50px;
+  padding:0 12px;
+ }
+ .header-sub{
+  display:none;
+ }
+ main{
+  margin:12px auto 0;
+  padding:0 10px 48px;
+ }
+ .hero{
+  margin-bottom:12px;
+ }
+ h1{
+  font-size:20px;
+ }
+ .hero p{
+  font-size:11.5px;
+ }
+ .layout{
+  grid-template-columns:1fr;
+  gap:12px;
+ }
+ .json-panel{
+  position:static;
+ }
+ .panel{
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:10px;
+ }
+ .panel-head{
+  margin-bottom:10px;
+ }
+ .panel-head h2{
+  font-size:13.5px;
+ }
+ .panel-head p{
+  font-size:10.5px;
+ }
+ .grid{
+  grid-template-columns:1fr;
+  gap:0;
+ }
+ .field.full{
+  grid-column:auto;
+ }
+ .field{
+  margin-bottom:10px;
+ }
+ input,textarea,select{
+  font-size:16px;
+  padding:7px 9px;
+  border-radius:8px;
+ }
+ .os-row{
+  grid-template-columns:1fr 1fr 24px;
+  padding:8px;
+  gap:6px;
+ }
+ .os-row .build-col{
+  grid-column:1/3;
+ }
+ .os-row .remove-os{
+  grid-column:3;
+  grid-row:1;
+  margin-top:16px;
+ }
+ .os-row textarea{
+  font-size:14px;
+  min-height:68px;
+ }
+ .json-code{
+  font-size:10.5px;
+  max-height:280px;
+  padding:9px;
+ }
 }
 </style>
 </head>
@@ -406,289 +623,447 @@ textarea{
 <header>
  <div class="brand">
   <div class="logo">31</div>
-  3105 <span style="color:#a47bb9">Repo Creator</span>
+  <span data-i18n="brandTitle">3105 Repo Creator</span>
  </div>
- <div class="header-sub">Repository Management · v3.2</div>
+ <div class="header-right">
+  <span class="header-sub" data-i18n="headerSub">Repo Tool · v3.5</span>
+  <button class="lang-btn" id="langToggle" type="button">EN</button>
+ </div>
 </header>
+
 <main>
- <div class="hero reveal">
-  <div class="eyebrow">3105 DEVELOPMENT TOOLS</div>
-  <h1>Repository Creator.</h1>
-  <p>
-   Tạo repository và quản lý package bằng giao diện trực quan.<br>
-   Tất cả dữ liệu được chuyển thành JSON theo cấu trúc 3105.
-  </p>
+ <div class="hero">
+  <div class="eyebrow" data-i18n="eyebrow">3105 DEVELOPMENT TOOLS</div>
+  <h1 data-i18n="heroTitle">Repository Creator</h1>
+  <p data-i18n="heroDesc">Tạo repo và package nhanh gọn, xuất đúng chuẩn JSON.</p>
  </div>
+
  <div class="layout">
- <div>
-  <!-- REPOSITORY -->
-  <section class="panel reveal" id="repoPanel">
-   <div class="panel-head">
-    <div>
-     <h2>Repository Information</h2>
-     <p>Thông tin cơ bản của repository.</p>
-    </div>
-    <span class="step">STEP 01</span>
-   </div>
-   <div class="grid" id="repoFields">
-    <div class="field full">
-     <div class="field-top"><label>Repository Identifier *</label></div>
-     <input id="repoId" value="com.yangjiii.3105" placeholder="com.example.repository">
-    </div>
-    <div class="field full">
-     <div class="field-top"><label>Repository Name *</label></div>
-     <input id="repoName" value="3105 Repository" placeholder="Tên repository">
-    </div>
-    <div class="field full">
-     <div class="field-top">
-      <label>Description</label>
-      <button class="remove-field" data-remove="repoDesc" type="button">×</button>
-     </div>
-     <textarea id="repoDesc">Nguồn chính thức cho hệ thống repository của 3105.</textarea>
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Accent Color</label>
-      <button class="remove-field" data-remove="repoColor" type="button">×</button>
-     </div>
-     <input type="color" id="repoColor" value="#ca9ee6" style="height:42px;padding:4px">
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Repository Icon</label>
-      <button class="remove-field" data-remove="repoIcon" type="button">×</button>
-     </div>
-     <input id="repoIcon" value="assets/repository-icon.png" placeholder="assets/icon.png">
-     <div class="hint">Đường dẫn icon GitHub.</div>
-    </div>
-   </div>
-   <button class="btn primary wide" id="createRepo" type="button">✦ Create Repository</button>
-  </section>
-
-  <!-- PACKAGE FORM -->
-  <section class="panel reveal hidden" id="packagePanel">
-   <div class="panel-head">
-    <div>
-     <h2 id="packageHeading">Create Package</h2>
-     <p>Nhập dữ liệu cho package.</p>
-    </div>
-    <span class="step">STEP 02</span>
-   </div>
-   <div class="grid" id="packageFields">
-    <div class="field full">
-     <div class="field-top"><label>Package Identifier *</label></div>
-     <input id="pId" placeholder="Chika-wallpaper">
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Kind · Loại gói</label>
-      <button class="remove-field" data-remove="pKind" type="button">×</button>
-     </div>
-     <input id="pKind" placeholder="Nhập loại gói tùy ý">
-     <div class="hint">Không giới hạn loại package.</div>
-    </div>
-    <div class="field">
-     <div class="field-top"><label>Package Name *</label></div>
-     <input id="pName" placeholder="Chika Wallpaper">
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Author</label>
-      <button class="remove-field" data-remove="pAuthor" type="button">×</button>
-     </div>
-     <input id="pAuthor" placeholder="Tên tác giả">
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Version</label>
-      <button class="remove-field" data-remove="pVersion" type="button">×</button>
-     </div>
-     <input id="pVersion" value="1.0.0" placeholder="1.0.0">
-    </div>
-    <div class="field full">
-     <div class="field-top">
-      <label>Summary · Tóm tắt</label>
-      <button class="remove-field" data-remove="pSummary" type="button">×</button>
-     </div>
-     <input id="pSummary" placeholder="Mô tả ngắn">
-    </div>
-    <div class="field full">
-     <div class="field-top">
-      <label>Description · Mô tả</label>
-      <button class="remove-field" data-remove="pDescription" type="button">×</button>
-     </div>
-     <textarea id="pDescription" placeholder="Mô tả chi tiết package..."></textarea>
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Category · Mục</label>
-      <button class="remove-field" data-remove="pCategory" type="button">×</button>
-     </div>
-     <input id="pCategory" placeholder="Wallpaper">
-     <div class="hint">Tự động đồng bộ vào tags.</div>
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Tags · Thẻ</label>
-      <button class="remove-field" data-remove="pTags" type="button">×</button>
-     </div>
-     <textarea id="pTags" placeholder="Custom&#10;Beautiful&#10;iOS"></textarea>
-     <div class="hint">Mỗi tag một dòng.</div>
-    </div>
-    <div class="field full">
-     <div class="field-top">
-      <label>Package Icon</label>
-      <button class="remove-field" data-remove="pIcon" type="button">×</button>
-     </div>
-     <input id="pIcon" placeholder="assets/IMG_0295.png">
-    </div>
-    <div class="field full">
-     <div class="field-top">
-      <label>Screenshots · Ảnh minh họa</label>
-      <button class="remove-field" data-remove="pScreenshots" type="button">×</button>
-     </div>
-     <textarea id="pScreenshots" placeholder="https://raw.githubusercontent.com/user/repo/main/image1.png&#10;https://raw.githubusercontent.com/user/repo/main/image2.gif"></textarea>
-     <div class="hint">Paste nhiều URL, mỗi ảnh một dòng.</div>
-    </div>
-   </div>
-
-   <hr class="divider">
-
-   <div class="panel-head">
-    <div>
-     <h2>Distribution</h2>
-     <p>File tải xuống và thông tin kiểm tra.</p>
-    </div>
-   </div>
-   <div class="grid">
-    <div class="field full">
-     <div class="field-top">
-      <label>Download Path</label>
-      <button class="remove-field" data-remove="pDownload" type="button">×</button>
-     </div>
-     <input id="pDownload" placeholder="packages/package.tendies">
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>SHA256</label>
-      <button class="remove-field" data-remove="pSha" type="button">×</button>
-     </div>
-     <input id="pSha" placeholder="SHA256">
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Size · Dung lượng (bytes)</label>
-      <button class="remove-field" data-remove="pSize" type="button">×</button>
-     </div>
-     <input id="pSize" type="number" placeholder="12587406">
-    </div>
-    <div class="field">
-     <div class="field-top">
-      <label>Ngày upload (publishedAt)</label>
-      <button class="remove-field" data-remove="pDate" type="button">×</button>
-     </div>
-     <input id="pDate" type="date">
-    </div>
-   </div>
-
-   <hr class="divider">
-
-   <div class="panel-head">
-    <div>
-     <h2>Supported OS</h2>
-     <p>Quản lý từng phiên bản iOS riêng biệt.</p>
-    </div>
-    <span class="step">iOS</span>
-   </div>
-   <div class="os-presets">
-    <button class="preset" type="button" data-preset="17">＋ iOS 17</button>
-    <button class="preset" type="button" data-preset="18">＋ iOS 18</button>
-    <button class="preset" type="button" data-preset="26">＋ iOS 26</button>
-    <button class="preset" type="button" data-preset="27">＋ iOS 27</button>
-   </div>
-   <div id="osRows"></div>
-   <button class="btn light" type="button" id="addOS">＋ Add iOS Range</button>
-
-   <div class="checks">
-    <label><input type="checkbox" id="pFeatured"> Featured</label>
-    <label><input type="checkbox" id="pPrivate"> Is Private</label>
-   </div>
-
-   <hr class="divider">
-   <button class="btn primary wide" id="createPackage" type="button">✦ Create Package</button>
-   <button class="btn outline wide hidden" id="cancelEdit" type="button" style="margin-top:8px">Cancel Editing</button>
-  </section>
-
-  <!-- PACKAGE MANAGER -->
-  <section class="panel reveal hidden" id="managePanel">
-   <div class="panel-head">
-    <div>
-     <h2>Package Manager</h2>
-     <p>Danh sách package của repository.</p>
-    </div>
-    <span class="step" id="packageCount">0 PACKAGES</span>
-   </div>
-   <div id="packageList">
-    <div class="empty">Chưa có package.</div>
-   </div>
-   <hr class="divider">
-   <button class="btn primary wide" id="nextPackage" type="button">＋ Create Package 1</button>
-   <button class="btn outline wide" id="backToRepo" type="button" style="margin-top:8px">Edit Repository</button>
-  </section>
- </div>
-
- <!-- JSON PREVIEW -->
- <aside>
-  <section class="panel json-panel reveal">
-   <div class="json-head">
-    <h2>JSON Preview</h2>
-    <span class="live">● LIVE PREVIEW</span>
-   </div>
-   <div class="repo-preview">
-    <div class="repo-info">
-     <div class="repo-icon" id="previewIcon">31</div>
+  <div>
+   <!-- REPOSITORY -->
+   <section class="panel" id="repoPanel">
+    <div class="panel-head">
      <div>
-      <strong id="previewName">3105 Repository</strong>
-      <small id="previewId">com.yangjiii.3105</small>
+      <h2 data-i18n="repoHeading">Repository Information</h2>
+      <p data-i18n="repoSub">Thông tin cơ bản của kho.</p>
+     </div>
+     <span class="step">01</span>
+    </div>
+    <div class="grid" id="repoFields">
+     <div class="field full">
+      <div class="field-top"><label data-i18n="lblRepoId">Repository Identifier *</label></div>
+      <input id="repoId" value="com.yangjiii.3105" placeholder="com.example.repository">
+     </div>
+     <div class="field full">
+      <div class="field-top"><label data-i18n="lblRepoName">Repository Name *</label></div>
+      <input id="repoName" value="3105 Repository" placeholder="3105 Repository">
+     </div>
+     <div class="field full">
+      <div class="field-top">
+       <label data-i18n="lblRepoDesc">Description</label>
+       <button class="remove-field" data-remove="repoDesc" type="button">×</button>
+      </div>
+      <textarea id="repoDesc">Nguồn chính thức cho hệ thống repository của 3105.</textarea>
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblRepoColor">Accent Color (#RRGGBB)</label>
+       <button class="remove-field" data-remove="repoColor" type="button">×</button>
+      </div>
+      <div class="color-box">
+       <input type="color" id="repoColor" class="color-picker" value="#ca9ee6">
+       <input type="text" id="repoColorHex" class="color-hex" value="#CA9EE6" maxlength="7" placeholder="#CA9EE6">
+      </div>
+      <div class="hint" data-i18n="hintColor">Mã màu hex chuẩn 6 ký tự (#RRGGBB).</div>
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblRepoIcon">Repository Icon</label>
+       <button class="remove-field" data-remove="repoIcon" type="button">×</button>
+      </div>
+      <input id="repoIcon" value="assets/repository-icon.png" placeholder="assets/icon.png">
+      <div class="hint" data-i18n="hintRepoIcon">Đường dẫn hoặc URL icon repo.</div>
      </div>
     </div>
-    <div class="stats">
-     <div class="stat">
-      <strong id="statPackages">0</strong>
-      <span>VISIBLE PACKAGES</span>
+    <button class="btn primary wide" id="createRepo" type="button" data-i18n="btnCreateRepo">✦ Create Repository</button>
+   </section>
+
+   <!-- PACKAGE FORM -->
+   <section class="panel hidden" id="packagePanel">
+    <div class="panel-head">
+     <div>
+      <h2 id="packageHeading" data-i18n="pkgHeading">Create Package</h2>
+      <p data-i18n="pkgSub">Nhập dữ liệu cho package.</p>
      </div>
-     <div class="stat">
-      <strong>1</strong>
-      <span>SCHEMA VERSION</span>
+     <span class="step">02</span>
+    </div>
+    <div class="grid" id="packageFields">
+     <div class="field full">
+      <div class="field-top"><label data-i18n="lblPkgId">Package Identifier *</label></div>
+      <input id="pId" placeholder="ios-18-wall">
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblKind">Kind</label>
+       <button class="remove-field" data-remove="pKind" type="button">×</button>
+      </div>
+      <input id="pKind" placeholder="wallpaper">
+      <div class="hint" data-i18n="hintKind">Tự động chuyển sang chữ thường.</div>
+     </div>
+     <div class="field">
+      <div class="field-top"><label data-i18n="lblPkgName">Package Name *</label></div>
+      <input id="pName" placeholder="iOS 18 Wallpaper">
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblAuthor">Author</label>
+       <button class="remove-field" data-remove="pAuthor" type="button">×</button>
+      </div>
+      <input id="pAuthor" placeholder="Author">
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblVersion">Version</label>
+       <button class="remove-field" data-remove="pVersion" type="button">×</button>
+      </div>
+      <input id="pVersion" value="1.0.0" placeholder="1.0.0">
+     </div>
+     <div class="field full">
+      <div class="field-top">
+       <label data-i18n="lblSummary">Summary</label>
+       <button class="remove-field" data-remove="pSummary" type="button">×</button>
+      </div>
+      <input id="pSummary" placeholder="Short summary">
+     </div>
+     <div class="field full">
+      <div class="field-top">
+       <label data-i18n="lblDesc">Description</label>
+       <button class="remove-field" data-remove="pDescription" type="button">×</button>
+      </div>
+      <textarea id="pDescription" placeholder="Detailed description..."></textarea>
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblCategory">Category</label>
+       <button class="remove-field" data-remove="pCategory" type="button">×</button>
+      </div>
+      <input id="pCategory" placeholder="Apple">
+      <div class="hint" data-i18n="hintCategory">Tự động thêm vào tags.</div>
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblTags">Tags</label>
+       <button class="remove-field" data-remove="pTags" type="button">×</button>
+      </div>
+      <textarea id="pTags" placeholder="Apple&#10;Wallpaper"></textarea>
+      <div class="hint" data-i18n="hintTags">Mỗi tag một dòng.</div>
+     </div>
+     <div class="field full">
+      <div class="field-top">
+       <label data-i18n="lblPkgIcon">Package Icon</label>
+       <button class="remove-field" data-remove="pIcon" type="button">×</button>
+      </div>
+      <input id="pIcon" placeholder="https://.../icon.png">
+     </div>
+     <div class="field full">
+      <div class="field-top">
+       <label data-i18n="lblScreenshots">Screenshots</label>
+       <button class="remove-field" data-remove="pScreenshots" type="button">×</button>
+      </div>
+      <textarea id="pScreenshots" placeholder="https://.../shot1.png"></textarea>
+      <div class="hint" data-i18n="hintScreenshots">Mỗi URL một dòng.</div>
      </div>
     </div>
-   </div>
-   <div class="json-code" id="jsonOutput"></div>
-   <div class="json-label">JSON · UTF-8 · Auto formatted</div>
-   <hr class="divider">
-   <button class="btn dark wide" id="copyJSON" type="button">▣ Copy JSON</button>
-   <button class="btn light wide" id="downloadJSON" type="button" style="margin-top:8px">↓ Download repo.json</button>
-   <button class="btn outline wide" id="downloadPackages" type="button" style="margin-top:8px">↓ Download packages.json</button>
-  </section>
- </aside>
+
+    <hr class="divider">
+
+    <div class="panel-head">
+     <div>
+      <h2 data-i18n="distHeading">Distribution</h2>
+      <p data-i18n="distSub">Gói tải, mã băm và ngày phát hành.</p>
+     </div>
+    </div>
+    <div class="grid">
+     <div class="field full">
+      <div class="field-top">
+       <label data-i18n="lblDownload">Download Path</label>
+       <button class="remove-field" data-remove="pDownload" type="button">×</button>
+      </div>
+      <input id="pDownload" placeholder="packages/package.tendies">
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblSha">SHA256</label>
+       <button class="remove-field" data-remove="pSha" type="button">×</button>
+      </div>
+      <input id="pSha" placeholder="SHA256">
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblSize">Size (bytes)</label>
+       <button class="remove-field" data-remove="pSize" type="button">×</button>
+      </div>
+      <input id="pSize" type="number" placeholder="12587406">
+     </div>
+     <div class="field">
+      <div class="field-top">
+       <label data-i18n="lblDate">Published Date</label>
+       <button class="remove-field" data-remove="pDate" type="button">×</button>
+      </div>
+      <input id="pDate" type="date">
+     </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="panel-head">
+     <div>
+      <h2 data-i18n="osHeading">Supported OS</h2>
+      <p data-i18n="osSub">Mỗi dòng là 1 range (min - max). Ở Builds, nhấn Enter xuống dòng để thêm mã build.</p>
+     </div>
+     <span class="step">iOS</span>
+    </div>
+    <div class="os-presets">
+     <button class="preset" type="button" data-preset="17-18">17.0 - 18.7.10</button>
+     <button class="preset" type="button" data-preset="26">26.0 - 26.7</button>
+     <button class="preset" type="button" data-preset="27">27.0 - 27.3 + Builds</button>
+    </div>
+    <div id="osRows"></div>
+    <button class="btn light" type="button" id="addOS" data-i18n="btnAddOS">+ Add OS Range</button>
+
+    <div class="checks">
+     <label><input type="checkbox" id="pFeatured"> <span data-i18n="lblFeatured">Featured</span></label>
+     <label><input type="checkbox" id="pPrivate"> <span data-i18n="lblPrivate">Is Private</span></label>
+    </div>
+
+    <hr class="divider">
+    <button class="btn primary wide" id="createPackage" type="button" data-i18n="btnCreatePkg">✦ Create Package</button>
+    <button class="btn outline wide hidden" id="cancelEdit" type="button" style="margin-top:8px" data-i18n="btnCancelEdit">Cancel Editing</button>
+   </section>
+
+   <!-- PACKAGE MANAGER -->
+   <section class="panel hidden" id="managePanel">
+    <div class="panel-head">
+     <div>
+      <h2 data-i18n="mgrHeading">Package Manager</h2>
+      <p data-i18n="mgrSub">Danh sách package trong repo.</p>
+     </div>
+     <span class="step" id="packageCount">0 PACKAGES</span>
+    </div>
+    <div id="packageList">
+     <div class="empty" data-i18n="emptyPkg">Chưa có package.</div>
+    </div>
+    <hr class="divider">
+    <button class="btn primary wide" id="nextPackage" type="button">+ Create Package 1</button>
+    <button class="btn outline wide" id="backToRepo" type="button" style="margin-top:8px" data-i18n="btnEditRepo">Edit Repository</button>
+   </section>
+  </div>
+
+  <!-- JSON PREVIEW -->
+  <aside>
+   <section class="panel json-panel">
+    <div class="json-head">
+     <h2 data-i18n="previewHeading">JSON Preview</h2>
+     <span class="live">● LIVE</span>
+    </div>
+    <div class="repo-preview">
+     <div class="repo-info">
+      <div class="repo-icon" id="previewIcon">31</div>
+      <div>
+       <strong id="previewName">3105 Repository</strong>
+       <small id="previewId">com.yangjiii.3105</small>
+      </div>
+     </div>
+     <div class="stats">
+      <div class="stat">
+       <strong id="statPackages">0</strong>
+       <span data-i18n="statPkg">PACKAGES</span>
+      </div>
+      <div class="stat">
+       <strong>1</strong>
+       <span data-i18n="statSchema">SCHEMA</span>
+      </div>
+     </div>
+    </div>
+    <div class="json-code" id="jsonOutput"></div>
+    <div class="json-label">JSON · UTF-8</div>
+    <hr class="divider">
+    <button class="btn dark wide" id="copyJSON" type="button" data-i18n="btnCopy">▣ Copy JSON</button>
+    <button class="btn light wide" id="downloadJSON" type="button" style="margin-top:7px" data-i18n="btnDlRepo">↓ Download repo.json</button>
+    <button class="btn outline wide" id="downloadPackages" type="button" style="margin-top:7px" data-i18n="btnDlPkg">↓ Download packages.json</button>
+   </section>
+  </aside>
  </div>
 </main>
+
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+
+let lang="vi";
 let packages=[];
 let editingIndex=-1;
 let hiddenRepoFields=new Set();
 let hiddenPackageFields=new Set();
+
+const i18n={
+ vi:{
+  brandTitle:"3105 Repo Creator",
+  headerSub:"Repo Tool · v3.5",
+  eyebrow:"3105 DEVELOPMENT TOOLS",
+  heroTitle:"Repository Creator",
+  heroDesc:"Tạo repo và package nhanh gọn, xuất đúng chuẩn JSON.",
+  repoHeading:"Repository Information",
+  repoSub:"Thông tin cơ bản của kho.",
+  lblRepoId:"Repository Identifier *",
+  lblRepoName:"Repository Name *",
+  lblRepoDesc:"Description",
+  lblRepoColor:"Accent Color (#RRGGBB)",
+  hintColor:"Mã màu hex chuẩn 6 ký tự (#RRGGBB).",
+  lblRepoIcon:"Repository Icon",
+  hintRepoIcon:"Đường dẫn hoặc URL icon repo.",
+  btnCreateRepo:"✦ Create Repository",
+  btnRepoUpdated:"✓ Repository Updated",
+  pkgHeading:"Create Package",
+  pkgSub:"Nhập dữ liệu cho package.",
+  lblPkgId:"Package Identifier *",
+  lblKind:"Kind",
+  hintKind:"Tự động chuyển sang chữ thường.",
+  lblPkgName:"Package Name *",
+  lblAuthor:"Author",
+  lblVersion:"Version",
+  lblSummary:"Summary",
+  lblDesc:"Description",
+  lblCategory:"Category",
+  hintCategory:"Tự động thêm vào tags.",
+  lblTags:"Tags",
+  hintTags:"Mỗi tag một dòng.",
+  lblPkgIcon:"Package Icon",
+  lblScreenshots:"Screenshots",
+  hintScreenshots:"Mỗi URL một dòng.",
+  distHeading:"Distribution",
+  distSub:"Gói tải, mã băm và ngày phát hành.",
+  lblDownload:"Download Path",
+  lblSha:"SHA256",
+  lblSize:"Size (bytes)",
+  lblDate:"Published Date",
+  osHeading:"Supported OS",
+  osSub:"Mỗi dòng là 1 range (min - max). Ở Builds, nhấn Enter xuống dòng để thêm mã build.",
+  btnAddOS:"+ Add OS Range",
+  lblFeatured:"Featured",
+  lblPrivate:"Is Private",
+  btnCreatePkg:"✦ Create Package",
+  btnCancelEdit:"Cancel Editing",
+  mgrHeading:"Package Manager",
+  mgrSub:"Danh sách package trong repo.",
+  emptyPkg:"Chưa có package.",
+  btnEditRepo:"Edit Repository",
+  previewHeading:"JSON Preview",
+  statPkg:"PACKAGES",
+  statSchema:"SCHEMA",
+  btnCopy:"▣ Copy JSON",
+  btnDlRepo:"↓ Download repo.json",
+  btnDlPkg:"↓ Download packages.json",
+  osMin:"Minimum",
+  osMax:"Maximum",
+  osBuilds:"Builds (Enter để thêm dòng)"
+ },
+ en:{
+  brandTitle:"3105 Repo Creator",
+  headerSub:"Repo Tool · v3.5",
+  eyebrow:"3105 DEVELOPMENT TOOLS",
+  heroTitle:"Repository Creator",
+  heroDesc:"Create repositories and packages cleanly with valid JSON output.",
+  repoHeading:"Repository Information",
+  repoSub:"Basic repository details.",
+  lblRepoId:"Repository Identifier *",
+  lblRepoName:"Repository Name *",
+  lblRepoDesc:"Description",
+  lblRepoColor:"Accent Color (#RRGGBB)",
+  hintColor:"Standard 6-digit hex color (#RRGGBB).",
+  lblRepoIcon:"Repository Icon",
+  hintRepoIcon:"Repo icon path or URL.",
+  btnCreateRepo:"✦ Create Repository",
+  btnRepoUpdated:"✓ Repository Updated",
+  pkgHeading:"Create Package",
+  pkgSub:"Enter package metadata.",
+  lblPkgId:"Package Identifier *",
+  lblKind:"Kind",
+  hintKind:"Automatically converted to lowercase.",
+  lblPkgName:"Package Name *",
+  lblAuthor:"Author",
+  lblVersion:"Version",
+  lblSummary:"Summary",
+  lblDesc:"Description",
+  lblCategory:"Category",
+  hintCategory:"Automatically added to tags.",
+  lblTags:"Tags",
+  hintTags:"One tag per line.",
+  lblPkgIcon:"Package Icon",
+  lblScreenshots:"Screenshots",
+  hintScreenshots:"One URL per line.",
+  distHeading:"Distribution",
+  distSub:"Download package, hash, and publish date.",
+  lblDownload:"Download Path",
+  lblSha:"SHA256",
+  lblSize:"Size (bytes)",
+  lblDate:"Published Date",
+  osHeading:"Supported OS",
+  osSub:"Each row is 1 range (min - max). Press Enter in Builds to add more build codes.",
+  btnAddOS:"+ Add OS Range",
+  lblFeatured:"Featured",
+  lblPrivate:"Is Private",
+  btnCreatePkg:"✦ Create Package",
+  btnCancelEdit:"Cancel Editing",
+  mgrHeading:"Package Manager",
+  mgrSub:"Packages in this repository.",
+  emptyPkg:"No packages yet.",
+  btnEditRepo:"Edit Repository",
+  previewHeading:"JSON Preview",
+  statPkg:"PACKAGES",
+  statSchema:"SCHEMA",
+  btnCopy:"▣ Copy JSON",
+  btnDlRepo:"↓ Download repo.json",
+  btnDlPkg:"↓ Download packages.json",
+  osMin:"Minimum",
+  osMax:"Maximum",
+  osBuilds:"Builds (Enter for new line)"
+ }
+};
+
+function t(key){
+ return (i18n[lang] && i18n[lang][key]) || i18n.vi[key] || key;
+}
+
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ $("langToggle").textContent=lang==="vi"?"EN":"VI";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(i18n[lang][key])el.textContent=i18n[lang][key];
+ });
+ document.querySelectorAll(".os-row").forEach(row=>{
+  const labels=row.querySelectorAll("label");
+  if(labels[0])labels[0].textContent=t("osMin");
+  if(labels[1])labels[1].textContent=t("osMax");
+  if(labels[2])labels[2].textContent=t("osBuilds");
+ });
+ renderPackages();
+}
+
+$("langToggle").onclick=()=>{
+ lang=lang==="vi"?"en":"vi";
+ applyLanguage();
+};
 
 function toast(message){
  const el=$("toast");
  el.textContent=message;
  el.classList.add("show");
  clearTimeout(window._toast);
- window._toast=setTimeout(()=>el.classList.remove("show"),2200);
+ window._toast=setTimeout(()=>el.classList.remove("show"),2000);
 }
 
 function escapeHTML(value){
@@ -705,35 +1080,61 @@ function getLines(value){
  return value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
 }
 
-/*
- IMPORTANT:
- Repository fields are assembled first.
- packages is assigned LAST.
- No code below this function appends repository fields
- after packages.
-*/
+function parseBuildList(raw){
+ return String(raw||"")
+  .split(/[\r\n,]+/)
+  .map(s=>s.trim())
+  .filter(Boolean);
+}
+
+function normalizeHex(val){
+ const clean=String(val||"").trim().replace(/^#/,"");
+ if(/^[0-9a-fA-F]{6}$/.test(clean)){
+  return "#"+clean.toLowerCase();
+ }
+ return null;
+}
+
+/* Color sync */
+$("repoColor").addEventListener("input",()=>{
+ const hex=$("repoColor").value.toLowerCase();
+ $("repoColorHex").value=hex.toUpperCase();
+ updateJSON();
+});
+
+$("repoColorHex").addEventListener("input",()=>{
+ const normalized=normalizeHex($("repoColorHex").value);
+ if(normalized){
+  $("repoColor").value=normalized;
+  updateJSON();
+ }
+});
+
+/* Kind always lowercase */
+$("pKind").addEventListener("input",()=>{
+ const pos=$("pKind").selectionStart;
+ const lower=$("pKind").value.toLowerCase();
+ if($("pKind").value!==lower){
+  $("pKind").value=lower;
+  if(typeof pos==="number")$("pKind").setSelectionRange(pos,pos);
+ }
+ updateJSON();
+});
+
 function getRepo(){
  const repo={};
- // 1. Schema
  repo.schemaVersion=1;
- // 2. Repository identifier
  repo.identifier=$("repoId").value.trim();
- // 3. Repository name
  repo.name=$("repoName").value.trim();
- // 4. Description
  if(!hiddenRepoFields.has("description")){
   repo.description=$("repoDesc").value;
  }
- // 5. Accent color
  if(!hiddenRepoFields.has("accentColor")){
-  repo.accentColor=$("repoColor").value;
+  repo.accentColor=normalizeHex($("repoColorHex").value)||$("repoColor").value.toLowerCase();
  }
- // 6. Repository icon
  if(!hiddenRepoFields.has("icon") && $("repoIcon").value.trim()){
   repo.icon=$("repoIcon").value.trim();
  }
- // 7. Packages: MUST BE THE LAST PROPERTY
- // Exactly one array, containing package objects.
  const packageArray=packages
   .filter(p=>!p._hidden)
   .map(({_hidden,...packageData})=>packageData);
@@ -741,21 +1142,21 @@ function getRepo(){
  return repo;
 }
 
-/* SUPPORTED OS */
+/* 1 range + multiline build list per row */
 function getOS(){
  return [...document.querySelectorAll(".os-row")].map(row=>{
   const min=row.querySelector(".min").value.trim();
   const max=row.querySelector(".max").value.trim();
-  const builds=row.querySelector(".builds").value.trim();
-  if(!min||!max)return null;
-  const item={
+  const builds=parseBuildList(row.querySelector(".builds").value);
+  if(!min || !max)return null;
+  const entry={
    minimum:min,
    maximum:max
   };
-  if(builds){
-   item.builds=builds.split(",").map(x=>x.trim()).filter(Boolean);
+  if(builds.length){
+   entry.builds=builds;
   }
-  return item;
+  return entry;
  }).filter(Boolean);
 }
 
@@ -764,33 +1165,32 @@ function addOS(min="",max="",builds=""){
  row.className="os-row";
  row.innerHTML=`
   <div>
-   <label>Minimum</label>
-   <input class="min" placeholder="17.0" value="${escapeHTML(min)}">
+   <label>${escapeHTML(t("osMin"))}</label>
+   <input class="min" placeholder="27.0" value="${escapeHTML(min)}">
   </div>
   <div>
-   <label>Maximum</label>
-   <input class="max" placeholder="17.7" value="${escapeHTML(max)}">
+   <label>${escapeHTML(t("osMax"))}</label>
+   <input class="max" placeholder="27.3" value="${escapeHTML(max)}">
   </div>
   <div class="build-col">
-   <label>Builds (optional)</label>
-   <input class="builds" placeholder="24C5037i" value="${escapeHTML(builds)}">
+   <label>${escapeHTML(t("osBuilds"))}</label>
+   <textarea class="builds" placeholder="24C5037i&#10;24C5040a">${escapeHTML(builds)}</textarea>
   </div>
-  <button class="remove-os" type="button" title="Xóa range">×</button>
+  <button class="remove-os" type="button" title="Remove">×</button>
  `;
  row.querySelector(".remove-os").onclick=()=>{
   row.remove();
   updateJSON();
  };
- row.querySelectorAll("input").forEach(input=>{
-  input.addEventListener("input",updateJSON);
+ row.querySelectorAll("input,textarea").forEach(el=>{
+  el.addEventListener("input",updateJSON);
  });
  $("osRows").appendChild(row);
  updateJSON();
 }
 
 const presets={
- "17":["17.0","17.7",""],
- "18":["18.0","18.7.10",""],
+ "17-18":["17.0","18.7.10",""],
  "26":["26.0","26.7",""],
  "27":["27.0","27.3","24C5037i"]
 };
@@ -798,16 +1198,20 @@ const presets={
 document.querySelectorAll("[data-preset]").forEach(btn=>{
  btn.addEventListener("click",()=>{
   addOS(...presets[btn.dataset.preset]);
-  toast("Đã thêm iOS "+btn.dataset.preset);
  });
 });
 
 $("addOS").onclick=()=>addOS();
 
-/* PACKAGE DATA - EXACT SCHEMA ORDER */
+function loadDefaultOSRows(){
+ $("osRows").innerHTML="";
+ addOS("17.0","18.7.10","");
+ addOS("26.0","26.7","");
+ addOS("27.0","27.3","24C5037i");
+}
+
 function readPackage(){
  const p={};
-
  const topFields=[
   ["identifier","pId"],
   ["kind","pKind"],
@@ -821,21 +1225,15 @@ function readPackage(){
 
  topFields.forEach(([key,id])=>{
   if(!hiddenPackageFields.has(id)){
-   const value=$(id).value.trim();
+   let value=$(id).value.trim();
+   if(key==="kind" && value)value=value.toLowerCase();
    if(value)p[key]=value;
   }
  });
 
  if(!hiddenPackageFields.has("pTags")){
-  const category=hiddenPackageFields.has("pCategory")
-   ?""
-   :$("pCategory").value.trim();
-  const tags=[
-   ...new Set([
-    category,
-    ...getLines($("pTags").value)
-   ].filter(Boolean))
-  ];
+  const category=hiddenPackageFields.has("pCategory")?"":$("pCategory").value.trim();
+  const tags=[...new Set([category,...getLines($("pTags").value)].filter(Boolean))];
   if(tags.length)p.tags=tags;
  }
 
@@ -877,12 +1275,11 @@ function readPackage(){
  return p;
 }
 
-/* LIVE JSON PREVIEW */
 function updateJSON(){
  const repo=getRepo();
  $("jsonOutput").textContent=JSON.stringify(repo,null,2);
- $("previewName").textContent=repo.name||"Untitled Repository";
- $("previewId").textContent=repo.identifier||"No identifier";
+ $("previewName").textContent=repo.name||(lang==="vi"?"Kho chưa đặt tên":"Untitled Repository");
+ $("previewId").textContent=repo.identifier||(lang==="vi"?"Chưa có identifier":"No identifier");
  $("statPackages").textContent=repo.packages.length;
 
  const preview=$("previewIcon");
@@ -891,22 +1288,19 @@ function updateJSON(){
  if(repo.icon){
   const img=document.createElement("img");
   img.src=repo.icon;
-  img.alt="Repository icon";
-  img.onerror=()=>{
-   preview.textContent="31";
-  };
+  img.alt="Icon";
+  img.onerror=()=>{preview.textContent="31";};
   preview.textContent="";
   preview.appendChild(img);
  }
 }
 
-/* PACKAGE MANAGER */
 function renderPackages(){
  const list=$("packageList");
  list.innerHTML="";
  $("packageCount").textContent=packages.length+" PACKAGES";
  if(!packages.length){
-  list.innerHTML='<div class="empty">Chưa có package.</div>';
+  list.innerHTML='<div class="empty">'+escapeHTML(t("emptyPkg"))+'</div>';
   return;
  }
  packages.forEach((p,index)=>{
@@ -917,7 +1311,7 @@ function renderPackages(){
   const name=document.createElement("strong");
   name.textContent=p.name||p.identifier||"Untitled";
   const detail=document.createElement("small");
-  detail.textContent=(p.identifier||"No ID")+" · "+(p.version||"No version");
+  detail.textContent=(p.identifier||"No ID")+" · "+(p.version||"1.0.0");
   info.append(name,detail);
 
   const actions=document.createElement("div");
@@ -926,29 +1320,25 @@ function renderPackages(){
   const eye=document.createElement("button");
   eye.className="eye";
   eye.textContent=p._hidden?"◉":"◎";
-  eye.title=p._hidden?"Hiện package":"Ẩn package";
   eye.onclick=()=>{
    p._hidden=!p._hidden;
    renderPackages();
    updateJSON();
-   toast(p._hidden?"Package đã ẩn":"Package đã hiện");
   };
 
   const edit=document.createElement("button");
   edit.className="mini";
-  edit.textContent="Edit";
+  edit.textContent=lang==="vi"?"Sửa":"Edit";
   edit.onclick=()=>editPackage(index);
 
   const del=document.createElement("button");
   del.className="mini";
-  del.textContent="Delete";
+  del.textContent=lang==="vi"?"Xóa":"Delete";
   del.onclick=()=>{
-   if(!confirm("Xóa package này?"))return;
    packages.splice(index,1);
    renderPackages();
    updateJSON();
-   $("nextPackage").textContent="＋ Create Package "+(packages.length+1);
-   toast("Đã xóa package");
+   $("nextPackage").textContent="+ Create Package "+(packages.length+1);
   };
 
   actions.append(eye,edit,del);
@@ -957,63 +1347,53 @@ function renderPackages(){
  });
 }
 
-/* VALIDATION */
 function validatePackage(p){
  if(!p.identifier){
-  toast("Hãy nhập Package Identifier");
+  toast(lang==="vi"?"Nhập Package Identifier":"Enter Package Identifier");
   $("pId").focus();
   return false;
  }
  if(!p.name){
-  toast("Hãy nhập Package Name");
+  toast(lang==="vi"?"Nhập Package Name":"Enter Package Name");
   $("pName").focus();
   return false;
  }
  return true;
 }
 
-/* RESET PACKAGE FORM */
 function resetPackageForm(){
  [
-  "pId","pName","pAuthor","pSummary","pDescription",
+  "pId","pKind","pName","pAuthor","pSummary","pDescription",
   "pCategory","pTags","pIcon","pScreenshots",
   "pDownload","pSha","pSize"
  ].forEach(id=>$(id).value="");
- $("pKind").value="";
  $("pVersion").value="1.0.0";
  $("pFeatured").checked=false;
  $("pPrivate").checked=false;
  $("pDate").value=new Date().toISOString().slice(0,10);
 
  hiddenPackageFields.clear();
- document.querySelectorAll("#packagePanel .field").forEach(el=>{
-  el.classList.remove("hidden");
- });
+ document.querySelectorAll("#packagePanel .field").forEach(el=>el.classList.remove("hidden"));
 
- $("osRows").innerHTML="";
- addOS("17.0","17.7","");
- addOS("18.0","18.7.10","");
- addOS("26.0","26.7","");
- addOS("27.0","27.3","24C5037i");
+ loadDefaultOSRows();
 
  editingIndex=-1;
  $("cancelEdit").classList.add("hidden");
- $("createPackage").textContent="✦ Create Package";
- $("packageHeading").textContent="Create Package";
+ $("createPackage").textContent=t("btnCreatePkg");
+ $("packageHeading").textContent=t("pkgHeading");
 }
 
-/* EDIT PACKAGE */
 function editPackage(index){
  const p=packages[index];
  resetPackageForm();
  editingIndex=index;
 
- const rawDate=p.publishedAt||p.date||"";
+ const rawDate=p.publishedAt||"";
  const formattedDate=rawDate.includes("T") ? rawDate.split("T")[0] : rawDate;
 
  const values={
   pId:p.identifier||"",
-  pKind:p.kind||"",
+  pKind:(p.kind||"").toLowerCase(),
   pName:p.name||"",
   pAuthor:p.author||"",
   pVersion:p.version||"1.0.0",
@@ -1028,83 +1408,65 @@ function editPackage(index){
   pDate:formattedDate
  };
 
- Object.entries(values).forEach(([id,value])=>{
-  $(id).value=value;
- });
-
- $("pTags").value=(p.tags||[])
-  .filter(t=>t!==p.category)
-  .join("\n");
-
+ Object.entries(values).forEach(([id,value])=>{$(id).value=value;});
+ $("pTags").value=(p.tags||[]).filter(t=>t!==p.category).join("\n");
  $("pFeatured").checked=!!p.featured;
  $("pPrivate").checked=!!p.isPrivate;
 
  $("osRows").innerHTML="";
  (p.supportedOS||[]).forEach(os=>{
-  addOS(
-   os.minimum,
-   os.maximum,
-   (os.builds||[]).join(",")
-  );
+  addOS(os.minimum,os.maximum,(os.builds||[]).join("\n"));
  });
 
- $("createPackage").textContent="Save Changes";
- $("packageHeading").textContent="Edit Package";
+ $("createPackage").textContent=lang==="vi"?"Lưu thay đổi":"Save Changes";
+ $("packageHeading").textContent=lang==="vi"?"Sửa Package":"Edit Package";
  $("cancelEdit").classList.remove("hidden");
  $("packagePanel").scrollIntoView({behavior:"smooth"});
 }
 
-/* CREATE REPOSITORY */
 $("createRepo").onclick=()=>{
  if(!$("repoId").value.trim()){
-  toast("Nhập Repository Identifier");
+  toast(lang==="vi"?"Nhập Repository Identifier":"Enter Repository Identifier");
   $("repoId").focus();
   return;
  }
  if(!$("repoName").value.trim()){
-  toast("Nhập Repository Name");
+  toast(lang==="vi"?"Nhập Repository Name":"Enter Repository Name");
   $("repoName").focus();
   return;
  }
  $("packagePanel").classList.remove("hidden");
  $("managePanel").classList.remove("hidden");
- $("createRepo").textContent="✓ Repository Updated";
+ $("createRepo").textContent=t("btnRepoUpdated");
  updateJSON();
- toast("Repository đã được cập nhật");
  $("packagePanel").scrollIntoView({behavior:"smooth"});
 };
 
-/* CREATE OR UPDATE PACKAGE */
 $("createPackage").onclick=()=>{
  const p=readPackage();
  if(!validatePackage(p))return;
  if(editingIndex>=0){
   p._hidden=packages[editingIndex]._hidden||false;
   packages[editingIndex]=p;
-  toast("Đã cập nhật package");
  }else{
   packages.push(p);
-  toast("Đã tạo package "+packages.length);
  }
  resetPackageForm();
  renderPackages();
  updateJSON();
- $("nextPackage").textContent="＋ Create Package "+(packages.length+1);
+ $("nextPackage").textContent="+ Create Package "+(packages.length+1);
  $("managePanel").scrollIntoView({behavior:"smooth"});
 };
 
-/* CANCEL EDIT */
 $("cancelEdit").onclick=()=>{
  resetPackageForm();
  updateJSON();
- toast("Đã hủy chỉnh sửa");
 };
 
-/* NEXT PACKAGE */
 $("nextPackage").onclick=()=>{
  resetPackageForm();
- $("packageHeading").textContent="Create Package "+(packages.length+1);
- $("createPackage").textContent="✦ Create Package "+(packages.length+1);
+ $("packageHeading").textContent=t("pkgHeading")+" "+(packages.length+1);
+ $("createPackage").textContent=t("btnCreatePkg");
  $("packagePanel").scrollIntoView({behavior:"smooth"});
 };
 
@@ -1112,32 +1474,24 @@ $("backToRepo").onclick=()=>{
  $("repoPanel").scrollIntoView({behavior:"smooth"});
 };
 
-/* REMOVE OPTIONAL FIELDS */
 document.querySelectorAll("[data-remove]").forEach(button=>{
  button.addEventListener("click",()=>{
   const id=button.dataset.remove;
   const isRepo=id.startsWith("repo");
   const container=button.closest(".field");
   if(isRepo){
-   const key=
-    id==="repoDesc"?"description":
-    id==="repoColor"?"accentColor":
-    "icon";
+   const key=id==="repoDesc"?"description":id==="repoColor"?"accentColor":"icon";
    hiddenRepoFields.add(key);
   }else{
    hiddenPackageFields.add(id);
   }
   container.classList.add("hidden");
   updateJSON();
-  toast("Đã bỏ trường khỏi JSON");
  });
 });
 
-/* DOWNLOAD FILE */
 function downloadFile(filename,data){
- const blob=new Blob([data],{
-  type:"application/json;charset=utf-8"
- });
+ const blob=new Blob([data],{type:"application/json;charset=utf-8"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;
@@ -1148,11 +1502,9 @@ function downloadFile(filename,data){
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-/* COPY JSON */
 $("copyJSON").onclick=async()=>{
  try{
   await navigator.clipboard.writeText($("jsonOutput").textContent);
-  toast("Đã copy JSON");
  }catch(e){
   const area=document.createElement("textarea");
   area.value=$("jsonOutput").textContent;
@@ -1160,30 +1512,22 @@ $("copyJSON").onclick=async()=>{
   area.select();
   document.execCommand("copy");
   area.remove();
-  toast("Đã copy JSON");
  }
+ toast(lang==="vi"?"Đã sao chép JSON":"Copied JSON");
 };
 
-/* EXPORT REPO */
 $("downloadJSON").onclick=()=>{
- const data=JSON.stringify(getRepo(),null,2);
- downloadFile("repo.json",data);
- toast("Đã xuất repo.json");
+ downloadFile("repo.json",JSON.stringify(getRepo(),null,2));
 };
 
-/* EXPORT PACKAGES ONLY */
 $("downloadPackages").onclick=()=>{
- const visible=packages
-  .filter(p=>!p._hidden)
-  .map(({_hidden,...p})=>p);
+ const visible=packages.filter(p=>!p._hidden).map(({_hidden,...p})=>p);
  downloadFile("packages.json",JSON.stringify(visible,null,2));
- toast("Đã xuất packages.json");
 };
 
-/* LIVE INPUT */
 [
- "repoId","repoName","repoDesc","repoIcon","repoColor",
- "pId","pKind","pName","pAuthor","pVersion","pSummary",
+ "repoId","repoName","repoDesc","repoIcon",
+ "pId","pName","pAuthor","pVersion","pSummary",
  "pDescription","pCategory","pTags","pIcon","pScreenshots",
  "pDownload","pSha","pSize","pDate","pFeatured","pPrivate"
 ].forEach(id=>{
@@ -1191,34 +1535,9 @@ $("downloadPackages").onclick=()=>{
  $(id).addEventListener("change",updateJSON);
 });
 
-/* SCROLL REVEAL */
-if(
- "IntersectionObserver" in window &&
- !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-){
- const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    entry.target.classList.add("visible");
-    observer.unobserve(entry.target);
-   }
-  });
- },{threshold:.08});
- document.querySelectorAll(".reveal").forEach(el=>{
-  observer.observe(el);
- });
-}else{
- document.querySelectorAll(".reveal").forEach(el=>{
-  el.classList.add("visible");
- });
-}
-
-/* INITIALIZE */
 $("pDate").value=new Date().toISOString().slice(0,10);
-addOS("17.0","17.7","");
-addOS("18.0","18.7.10","");
-addOS("26.0","26.7","");
-addOS("27.0","27.3","24C5037i");
+loadDefaultOSRows();
+applyLanguage();
 updateJSON();
 </script>
 </body>
