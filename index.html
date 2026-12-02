@@ -650,7 +650,7 @@ textarea{
     <span data-i18n="brandTitle">3105 Repo Creator</span>
    </div>
    <div class="header-right">
-    <span class="header-sub" data-i18n="headerSub">iOS · v5.3</span>
+    <span class="header-sub" data-i18n="headerSub">iOS · v5.4</span>
     <button class="lang-btn" id="langToggle" type="button">EN</button>
    </div>
   </header>
@@ -928,7 +928,7 @@ let hiddenPackageFields=new Set();
 const i18n={
  vi:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v5.3",
+  headerSub:"iOS · v5.4",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"Tạo repo và package theo định dạng iOS, xuất đúng chuẩn JSON.",
@@ -984,7 +984,7 @@ const i18n={
  },
  en:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v5.3",
+  headerSub:"iOS · v5.4",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"iPhone-scaled dark glass UI for creating repos and packages with valid JSON.",
@@ -1073,7 +1073,7 @@ function toast(message){
  el.textContent=message;
  el.classList.add("show");
  clearTimeout(window._toast);
- window._toast=setTimeout(()=>el.classList.remove("show"),2400);
+ window._toast=setTimeout(()=>el.classList.remove("show"),2600);
 }
 
 function escapeHTML(value){
@@ -1515,32 +1515,11 @@ function editPackage(index){
  syncScaleHeight();
 }
 
-/* Flexible JSON parser for .json / .txt files */
-function parseFlexibleJSON(raw){
- let text=String(raw||"").replace(/^\uFEFF/,"").trim();
- if(!text)throw new Error("Empty");
-
- const tryParse=s=>{
-  try{
-   return JSON.parse(s);
-  }catch(_){
-   // Remove trailing commas before } or ] and line comments outside strings
-   const cleaned=s
-    .replace(/,\s*([}\]])/g,"$1");
-   return JSON.parse(cleaned);
-  }
- };
-
- try{
-  return tryParse(text);
- }catch(err){
-  const firstBrace=text.indexOf("{");
-  const lastBrace=text.lastIndexOf("}");
-  if(firstBrace!==-1 && lastBrace>firstBrace){
-   return tryParse(text.slice(firstBrace,lastBrace+1));
-  }
-  throw err;
- }
+/* Strict standard JSON parse first (no destructive string regex) */
+function parseJSONText(raw){
+ const text=String(raw||"").replace(/^\uFEFF/,"").trim();
+ if(!text)throw new Error("EMPTY");
+ return JSON.parse(text);
 }
 
 /* Only allow opening when valid JSON has schemaVersion === 1 */
@@ -1554,8 +1533,8 @@ function applyImportedJSON(parsed){
  if(!hasSchemaVersion1(parsed)){
   toast(
    lang==="vi"
-    ? "Cần schemaVersion: 1 mới mở được"
-    : "Requires schemaVersion: 1 to open"
+    ? "File không có schemaVersion: 1"
+    : "Missing schemaVersion: 1"
   );
   return;
  }
@@ -1602,7 +1581,10 @@ function applyImportedJSON(parsed){
  );
 }
 
-$("importJSONBtn").onclick=()=>$("jsonFileInput").click();
+$("importJSONBtn").onclick=()=>{
+ $("jsonFileInput").value="";
+ $("jsonFileInput").click();
+};
 
 $("jsonFileInput").addEventListener("change",e=>{
  const file=e.target.files && e.target.files[0];
@@ -1616,10 +1598,13 @@ $("jsonFileInput").addEventListener("change",e=>{
  const reader=new FileReader();
  reader.onload=()=>{
   try{
-   const parsed=parseFlexibleJSON(reader.result);
+   const parsed=parseJSONText(reader.result);
    applyImportedJSON(parsed);
   }catch(err){
-   toast(lang==="vi"?"JSON không hợp lệ":"Invalid JSON");
+   const msg=err && err.message==="EMPTY"
+    ? (lang==="vi"?"File rỗng":"Empty file")
+    : (lang==="vi"?"Lỗi cú pháp JSON: "+(err.message||""):"JSON syntax error: "+(err.message||""));
+   toast(msg);
   }
   e.target.value="";
  };
