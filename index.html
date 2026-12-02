@@ -565,7 +565,7 @@ textarea{
     <span data-i18n="brandTitle">3105 Repo Creator</span>
    </div>
    <div class="header-right">
-    <span class="header-sub" data-i18n="headerSub">iOS · v4.8</span>
+    <span class="header-sub" data-i18n="headerSub">iOS · v4.9</span>
     <button class="lang-btn" id="langToggle" type="button">EN</button>
    </div>
   </header>
@@ -621,6 +621,8 @@ textarea{
     </div>
     <div class="ios-action-bar">
      <button class="btn primary wide" id="createRepo" type="button" data-i18n="btnCreateRepo">✦ Create Repository</button>
+     <button class="btn light wide" id="importJSONBtn" type="button" data-i18n="btnImportJSON">⇡ Import JSON File</button>
+     <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden">
     </div>
    </section>
 
@@ -837,7 +839,7 @@ let hiddenPackageFields=new Set();
 const i18n={
  vi:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v4.8",
+  headerSub:"iOS · v4.9",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"Tạo repo và package theo định dạng iOS, xuất đúng chuẩn JSON.",
@@ -850,6 +852,7 @@ const i18n={
   lblRepoIcon:"Repository Icon",
   hintRepoIcon:"Đường dẫn hoặc URL icon repo.",
   btnCreateRepo:"✦ Create Repository",
+  btnImportJSON:"⇡ Nhập file JSON",
   btnRepoUpdated:"✓ Repository Updated",
   pkgHeading:"Create Package",
   lblPkgId:"Package Identifier *",
@@ -892,7 +895,7 @@ const i18n={
  },
  en:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v4.8",
+  headerSub:"iOS · v4.9",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"iPhone-scaled dark glass UI for creating repos and packages with valid JSON.",
@@ -905,6 +908,7 @@ const i18n={
   lblRepoIcon:"Repository Icon",
   hintRepoIcon:"Repo icon path or URL.",
   btnCreateRepo:"✦ Create Repository",
+  btnImportJSON:"⇡ Import JSON File",
   btnRepoUpdated:"✓ Repository Updated",
   pkgHeading:"Create Package",
   lblPkgId:"Package Identifier *",
@@ -980,7 +984,7 @@ function toast(message){
  el.textContent=message;
  el.classList.add("show");
  clearTimeout(window._toast);
- window._toast=setTimeout(()=>el.classList.remove("show"),2000);
+ window._toast=setTimeout(()=>el.classList.remove("show"),2200);
 }
 
 function escapeHTML(value){
@@ -1095,7 +1099,6 @@ function getRepo(){
  return repo;
 }
 
-/* Format valid JSON cleanly without duplicate commas */
 function formatRepoJSON(repo){
  const base={...repo,packages:[]};
  const baseLines=JSON.stringify(base,null,2).split("\n");
@@ -1103,8 +1106,6 @@ function formatRepoJSON(repo){
  if(!pkgArray.length){
   return JSON.stringify(base,null,2);
  }
- /* baseLines ends with: ["  \"packages\": []", "}"] */
- /* baseLines[baseLines.length - 3] is the last metadata line (already has trailing comma) */
  const head=baseLines.slice(0,-2).join("\n");
  const itemsStr=pkgArray
   .map(item=>JSON.stringify(item,null,2).split("\n").map(l=>"    "+l).join("\n"))
@@ -1424,6 +1425,81 @@ function editPackage(index){
  $("packagePanel").scrollIntoView({behavior:"smooth"});
  syncScaleHeight();
 }
+
+/* Import JSON file (supports Repo object with `packages` or standalone `packages` array) */
+function applyImportedJSON(parsed){
+ let rawPkgs=[];
+ if(Array.isArray(parsed)){
+  rawPkgs=parsed;
+ }else if(parsed && typeof parsed==="object"){
+  if(parsed.identifier!==undefined)$("repoId").value=String(parsed.identifier);
+  if(parsed.name!==undefined)$("repoName").value=String(parsed.name);
+
+  if(parsed.description!==undefined){
+   hiddenRepoFields.delete("description");
+   $("repoDesc").closest(".ios-row").classList.remove("hidden");
+   $("repoDesc").value=String(parsed.description);
+  }
+  if(parsed.accentColor!==undefined){
+   const norm=normalizeHex(parsed.accentColor);
+   if(norm){
+    hiddenRepoFields.delete("accentColor");
+    $("repoColor").closest(".ios-row").classList.remove("hidden");
+    $("repoColor").value=norm;
+    $("repoColorHex").value=norm.toUpperCase();
+   }
+  }
+  if(parsed.icon!==undefined){
+   hiddenRepoFields.delete("icon");
+   $("repoIcon").closest(".ios-row").classList.remove("hidden");
+   $("repoIcon").value=String(parsed.icon);
+  }
+  if(Array.isArray(parsed.packages)){
+   rawPkgs=parsed.packages;
+  }
+ }else{
+  throw new Error("Invalid JSON root");
+ }
+
+ packages=rawPkgs
+  .filter(item=>item && typeof item==="object")
+  .map(item=>({...sanitizePackageObject(item),_hidden:false}));
+
+ resetPackageForm();
+ renderPackages();
+ updateJSON();
+ $("packagePanel").classList.remove("hidden");
+ $("managePanel").classList.remove("hidden");
+ $("nextPackage").textContent="+ Create Package "+(packages.length+1);
+ $("managePanel").scrollIntoView({behavior:"smooth"});
+ toast(
+  lang==="vi"
+   ? `Đã nạp ${packages.length} package`
+   : `Loaded ${packages.length} package${packages.length===1?"":"s"}`
+ );
+}
+
+$("importJSONBtn").onclick=()=>$("jsonFileInput").click();
+
+$("jsonFileInput").addEventListener("change",e=>{
+ const file=e.target.files && e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(String(reader.result||""));
+   applyImportedJSON(parsed);
+  }catch(err){
+   toast(lang==="vi"?"File JSON không hợp lệ":"Invalid JSON file");
+  }
+  e.target.value="";
+ };
+ reader.onerror=()=>{
+  toast(lang==="vi"?"Không đọc được file":"Failed to read file");
+  e.target.value="";
+ };
+ reader.readAsText(file,"utf-8");
+});
 
 $("createRepo").onclick=()=>{
  if(!$("repoId").value.trim()){
