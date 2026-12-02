@@ -565,7 +565,7 @@ textarea{
     <span data-i18n="brandTitle">3105 Repo Creator</span>
    </div>
    <div class="header-right">
-    <span class="header-sub" data-i18n="headerSub">iOS · v4.7</span>
+    <span class="header-sub" data-i18n="headerSub">iOS · v4.8</span>
     <button class="lang-btn" id="langToggle" type="button">EN</button>
    </div>
   </header>
@@ -819,7 +819,6 @@ textarea{
 const $=id=>document.getElementById(id);
 const APP_LOGO="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png";
 
-/* Keep scaled shell margin synced so there is no extra blank space at the bottom */
 function syncScaleHeight(){
  const shell=$("iosShell");
  const wrap=shell.parentElement;
@@ -838,7 +837,7 @@ let hiddenPackageFields=new Set();
 const i18n={
  vi:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v4.7",
+  headerSub:"iOS · v4.8",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"Tạo repo và package theo định dạng iOS, xuất đúng chuẩn JSON.",
@@ -893,7 +892,7 @@ const i18n={
  },
  en:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"iOS · v4.7",
+  headerSub:"iOS · v4.8",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
   heroDesc:"iPhone-scaled dark glass UI for creating repos and packages with valid JSON.",
@@ -1017,7 +1016,6 @@ function normalizeHex(val){
  return null;
 }
 
-/* Color sync */
 $("repoColor").addEventListener("input",()=>{
  const hex=$("repoColor").value.toLowerCase();
  $("repoColorHex").value=hex.toUpperCase();
@@ -1032,7 +1030,6 @@ $("repoColorHex").addEventListener("input",()=>{
  }
 });
 
-/* Kind always lowercase */
 $("pKind").addEventListener("input",()=>{
  const pos=$("pKind").selectionStart;
  const lower=$("pKind").value.toLowerCase();
@@ -1043,7 +1040,6 @@ $("pKind").addEventListener("input",()=>{
  updateJSON();
 });
 
-/* Clean package object with single-bracket arrays */
 function sanitizePackageObject(rawPkg){
  const {_hidden,...src}=rawPkg||{};
  const clean={};
@@ -1099,7 +1095,7 @@ function getRepo(){
  return repo;
 }
 
-/* Format JSON so there is only 1 `[` before package items */
+/* Format valid JSON cleanly without duplicate commas */
 function formatRepoJSON(repo){
  const base={...repo,packages:[]};
  const baseLines=JSON.stringify(base,null,2).split("\n");
@@ -1107,9 +1103,13 @@ function formatRepoJSON(repo){
  if(!pkgArray.length){
   return JSON.stringify(base,null,2);
  }
+ /* baseLines ends with: ["  \"packages\": []", "}"] */
+ /* baseLines[baseLines.length - 3] is the last metadata line (already has trailing comma) */
  const head=baseLines.slice(0,-2).join("\n");
- const itemsStr=pkgArray.map(item=>JSON.stringify(item,null,2).split("\n").map(l=>"  "+l).join("\n")).join(",\n");
- return head+",\n  \"packages\": [\n"+itemsStr+"\n  ]\n}";
+ const itemsStr=pkgArray
+  .map(item=>JSON.stringify(item,null,2).split("\n").map(l=>"    "+l).join("\n"))
+  .join(",\n");
+ return head+"\n  \"packages\": [\n"+itemsStr+"\n  ]\n}";
 }
 
 function getOS(){
