@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a0f">
+<meta name="theme-color" content="#08090e">
 <title>3105 Repo Creator</title>
 <style>
 :root{
+ --ui-scale:.82;
  --bg:#08090e;
  --glass:rgba(14,16,26,.40);
  --glass-sub:rgba(22,26,40,.40);
  --glass-deep:rgba(8,10,16,.44);
  --ink:#f4f6fc;
- --muted:#b8bfd4;
+ --muted:#bcc3d8;
  --accent:#8b7bff;
  --accent-hover:#7664ff;
  --accent-ink:#ffffff;
@@ -20,8 +21,20 @@
  --soft:rgba(139,123,255,.28);
  --green:#34d399;
 }
+@media(max-width:600px){
+ :root{--ui-scale:.72}
+}
+@media(max-width:400px){
+ :root{--ui-scale:.66}
+}
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:44px;-webkit-text-size-adjust:100%}
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:44px;
+ -webkit-text-size-adjust:none;
+ text-size-adjust:none;
+}
 body{
  margin:0;
  min-height:100vh;
@@ -54,6 +67,15 @@ body{
  position:absolute;
  inset:0;
  background:linear-gradient(180deg,rgba(10,12,20,.28),rgba(8,9,14,.52));
+}
+
+/* Full-page proportional scale wrapper */
+.scale-stage{
+ position:relative;
+ z-index:1;
+ width:calc(100% / var(--ui-scale));
+ transform:scale(var(--ui-scale));
+ transform-origin:top left;
 }
 
 button,input,textarea,select{
@@ -116,16 +138,12 @@ header{
  backdrop-filter:blur(12px);
  -webkit-backdrop-filter:blur(12px);
 }
-.lang-btn:hover{
- border-color:var(--accent);
-}
+.lang-btn:hover{border-color:var(--accent)}
 
 main{
- position:relative;
- z-index:1;
- max-width:720px;
+ max-width:740px;
  margin:8px auto 0;
- padding:0 8px 28px;
+ padding:0 8px 32px;
 }
 .hero{
  margin-bottom:6px;
@@ -158,7 +176,7 @@ h1{
 
 .layout{
  display:grid;
- grid-template-columns:minmax(0,1fr) 225px;
+ grid-template-columns:minmax(0,1fr) 230px;
  gap:7px;
  align-items:start;
 }
@@ -422,7 +440,7 @@ textarea{
  font:8.5px/1.42 "SFMono-Regular",Consolas,monospace;
  white-space:pre;
  overflow:auto;
- max-height:230px;
+ max-height:240px;
  min-height:85px;
 }
 .json-label{
@@ -577,47 +595,7 @@ textarea{
  transform:translate(-50%,0);
 }
 
-/* Tablet / iPad */
-@media(max-width:740px){
- main{
-  max-width:660px;
-  padding:0 7px 26px;
- }
- .layout{
-  grid-template-columns:minmax(0,1fr) 205px;
-  gap:6px;
- }
- .os-row.has-builds{
-  grid-template-columns:52px 52px minmax(0,1fr) 15px;
-  gap:4px;
- }
-}
-
-/* iPhone / Small Mobile */
-@media(max-width:560px){
- header{
-  height:32px;
-  padding:0 8px;
- }
- .header-sub{
-  display:none;
- }
- main{
-  max-width:420px;
-  margin:6px auto 0;
-  padding:0 7px 24px;
- }
- .hero{
-  margin-bottom:5px;
-  padding:5px 7px;
-  border-radius:10px;
- }
- h1{
-  font-size:12.5px;
- }
- .hero p{
-  font-size:8px;
- }
+@media(max-width:640px){
  .layout{
   grid-template-columns:1fr;
   gap:6px;
@@ -625,60 +603,12 @@ textarea{
  .json-panel{
   position:static;
  }
- .panel{
-  padding:6.5px 7px;
-  border-radius:10px;
-  margin-bottom:6px;
- }
- .panel-head{
-  margin-bottom:5px;
- }
- .panel-head h2{
-  font-size:10px;
- }
- .panel-head p{
-  font-size:8px;
- }
  .grid{
   grid-template-columns:1fr;
   gap:0;
  }
  .field.full{
   grid-column:auto;
- }
- .field{
-  margin-bottom:4.5px;
- }
- input,textarea,select{
-  font-size:9.5px;
-  padding:3.5px 6px;
-  border-radius:7px;
- }
- .os-row,.os-row.has-builds{
-  grid-template-columns:1fr 1fr 15px;
-  padding:4.5px;
-  gap:4px;
- }
- .os-row.has-builds .build-col{
-  grid-column:1/3;
- }
- .os-row .remove-os{
-  grid-column:3;
-  grid-row:1;
-  margin-top:11px;
- }
- .os-row textarea{
-  font-size:9px;
-  min-height:34px;
- }
- .json-code{
-  font-size:8px;
-  max-height:155px;
-  padding:5px;
- }
- .btn{
-  padding:4.5px 8px;
-  font-size:9px;
  }
 }
 </style>
@@ -688,278 +618,280 @@ textarea{
  <img id="bgImg" src="" alt="Background">
 </div>
 
-<header>
- <div class="brand">
-  <img class="logo" id="headerLogo" src="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png" alt="3105 Logo">
-  <span data-i18n="brandTitle">3105 Repo Creator</span>
- </div>
- <div class="header-right">
-  <span class="header-sub" data-i18n="headerSub">Repo Tool · v4.0</span>
-  <button class="lang-btn" id="langToggle" type="button">EN</button>
- </div>
-</header>
+<div class="scale-stage" id="scaleStage">
+ <header>
+  <div class="brand">
+   <img class="logo" id="headerLogo" src="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png" alt="3105 Logo">
+   <span data-i18n="brandTitle">3105 Repo Creator</span>
+  </div>
+  <div class="header-right">
+   <span class="header-sub" data-i18n="headerSub">Repo Tool · v4.1</span>
+   <button class="lang-btn" id="langToggle" type="button">EN</button>
+  </div>
+ </header>
 
-<main>
- <div class="hero">
-  <div class="eyebrow" data-i18n="eyebrow">3105 DEVELOPMENT TOOLS</div>
-  <h1 data-i18n="heroTitle">Repository Creator</h1>
-  <p data-i18n="heroDesc">Tạo repo và package nhỏ gọn, kính mờ tối đồng bộ, xuất đúng chuẩn JSON.</p>
- </div>
-
- <div class="layout">
-  <div>
-   <!-- REPOSITORY -->
-   <section class="panel" id="repoPanel">
-    <div class="panel-head">
-     <div>
-      <h2 data-i18n="repoHeading">Repository Information</h2>
-      <p data-i18n="repoSub">Thông tin cơ bản của kho.</p>
-     </div>
-     <span class="step">01</span>
-    </div>
-    <div class="grid" id="repoFields">
-     <div class="field full">
-      <div class="field-top"><label data-i18n="lblRepoId">Repository Identifier *</label></div>
-      <input id="repoId" value="com.yangjiii.3105" placeholder="com.example.repository">
-     </div>
-     <div class="field full">
-      <div class="field-top"><label data-i18n="lblRepoName">Repository Name *</label></div>
-      <input id="repoName" value="3105 Repository" placeholder="3105 Repository">
-     </div>
-     <div class="field full">
-      <div class="field-top">
-       <label data-i18n="lblRepoDesc">Description</label>
-       <button class="remove-field" data-remove="repoDesc" type="button">×</button>
-      </div>
-      <textarea id="repoDesc">Nguồn chính thức cho hệ thống repository của 3105.</textarea>
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblRepoColor">Accent Color (#RRGGBB)</label>
-       <button class="remove-field" data-remove="repoColor" type="button">×</button>
-      </div>
-      <div class="color-box">
-       <input type="color" id="repoColor" class="color-picker" value="#8b7bff">
-       <input type="text" id="repoColorHex" class="color-hex" value="#8B7BFF" maxlength="7" placeholder="#8B7BFF">
-      </div>
-      <div class="hint" data-i18n="hintColor">Mã màu hex chuẩn 6 ký tự (#RRGGBB).</div>
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblRepoIcon">Repository Icon</label>
-       <button class="remove-field" data-remove="repoIcon" type="button">×</button>
-      </div>
-      <input id="repoIcon" value="assets/repository-icon.png" placeholder="assets/icon.png">
-      <div class="hint" data-i18n="hintRepoIcon">Đường dẫn hoặc URL icon repo.</div>
-     </div>
-    </div>
-    <button class="btn primary wide" id="createRepo" type="button" data-i18n="btnCreateRepo">✦ Create Repository</button>
-   </section>
-
-   <!-- PACKAGE FORM -->
-   <section class="panel hidden" id="packagePanel">
-    <div class="panel-head">
-     <div>
-      <h2 id="packageHeading" data-i18n="pkgHeading">Create Package</h2>
-      <p data-i18n="pkgSub">Nhập dữ liệu cho package.</p>
-     </div>
-     <span class="step">02</span>
-    </div>
-    <div class="grid" id="packageFields">
-     <div class="field full">
-      <div class="field-top"><label data-i18n="lblPkgId">Package Identifier *</label></div>
-      <input id="pId" placeholder="ios-18-wall">
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblKind">Kind</label>
-       <button class="remove-field" data-remove="pKind" type="button">×</button>
-      </div>
-      <input id="pKind" placeholder="wallpaper">
-      <div class="hint" data-i18n="hintKind">Tự động chuyển sang chữ thường.</div>
-     </div>
-     <div class="field">
-      <div class="field-top"><label data-i18n="lblPkgName">Package Name *</label></div>
-      <input id="pName" placeholder="iOS 18 Wallpaper">
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblAuthor">Author</label>
-       <button class="remove-field" data-remove="pAuthor" type="button">×</button>
-      </div>
-      <input id="pAuthor" placeholder="Author">
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblVersion">Version</label>
-       <button class="remove-field" data-remove="pVersion" type="button">×</button>
-      </div>
-      <input id="pVersion" value="1.0.0" placeholder="1.0.0">
-     </div>
-     <div class="field full">
-      <div class="field-top">
-       <label data-i18n="lblSummary">Summary</label>
-       <button class="remove-field" data-remove="pSummary" type="button">×</button>
-      </div>
-      <input id="pSummary" placeholder="Short summary">
-     </div>
-     <div class="field full">
-      <div class="field-top">
-       <label data-i18n="lblDesc">Description</label>
-       <button class="remove-field" data-remove="pDescription" type="button">×</button>
-      </div>
-      <textarea id="pDescription" placeholder="Detailed description..."></textarea>
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblCategory">Category</label>
-       <button class="remove-field" data-remove="pCategory" type="button">×</button>
-      </div>
-      <input id="pCategory" placeholder="Apple">
-      <div class="hint" data-i18n="hintCategory">Tự động thêm vào tags.</div>
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblTags">Tags</label>
-       <button class="remove-field" data-remove="pTags" type="button">×</button>
-      </div>
-      <textarea id="pTags" placeholder="Apple&#10;Wallpaper"></textarea>
-      <div class="hint" data-i18n="hintTags">Mỗi tag một dòng.</div>
-     </div>
-     <div class="field full">
-      <div class="field-top">
-       <label data-i18n="lblPkgIcon">Package Icon</label>
-       <button class="remove-field" data-remove="pIcon" type="button">×</button>
-      </div>
-      <input id="pIcon" placeholder="https://.../icon.png">
-     </div>
-     <div class="field full">
-      <div class="field-top">
-       <label data-i18n="lblScreenshots">Screenshots</label>
-       <button class="remove-field" data-remove="pScreenshots" type="button">×</button>
-      </div>
-      <textarea id="pScreenshots" placeholder="https://.../shot1.png"></textarea>
-      <div class="hint" data-i18n="hintScreenshots">Mỗi URL một dòng.</div>
-     </div>
-    </div>
-
-    <hr class="divider">
-
-    <div class="panel-head">
-     <div>
-      <h2 data-i18n="distHeading">Distribution</h2>
-      <p data-i18n="distSub">Gói tải, mã băm và ngày phát hành.</p>
-     </div>
-    </div>
-    <div class="grid">
-     <div class="field full">
-      <div class="field-top">
-       <label data-i18n="lblDownload">Download Path</label>
-       <button class="remove-field" data-remove="pDownload" type="button">×</button>
-      </div>
-      <input id="pDownload" placeholder="packages/package.tendies">
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblSha">SHA256</label>
-       <button class="remove-field" data-remove="pSha" type="button">×</button>
-      </div>
-      <input id="pSha" placeholder="SHA256">
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblSize">Size (bytes)</label>
-       <button class="remove-field" data-remove="pSize" type="button">×</button>
-      </div>
-      <input id="pSize" type="number" placeholder="12587406">
-     </div>
-     <div class="field">
-      <div class="field-top">
-       <label data-i18n="lblDate">Published Date</label>
-       <button class="remove-field" data-remove="pDate" type="button">×</button>
-      </div>
-      <input id="pDate" type="date">
-     </div>
-    </div>
-
-    <hr class="divider">
-
-    <div class="panel-head">
-     <div>
-      <h2 data-i18n="osHeading">Supported OS</h2>
-      <p data-i18n="osSub">Chỉ iOS 27 mới có ô nhập build (nhấn Enter xuống dòng để thêm).</p>
-     </div>
-     <span class="step">iOS</span>
-    </div>
-    <div id="osRows"></div>
-    <button class="btn light" type="button" id="addOS" data-i18n="btnAddOS">+ Add OS Range</button>
-
-    <div class="checks">
-     <label><input type="checkbox" id="pFeatured"> <span data-i18n="lblFeatured">Featured</span></label>
-     <label><input type="checkbox" id="pPrivate"> <span data-i18n="lblPrivate">Is Private</span></label>
-    </div>
-
-    <hr class="divider">
-    <button class="btn primary wide" id="createPackage" type="button" data-i18n="btnCreatePkg">✦ Create Package</button>
-    <button class="btn outline wide hidden" id="cancelEdit" type="button" style="margin-top:4px" data-i18n="btnCancelEdit">Cancel Editing</button>
-   </section>
-
-   <!-- PACKAGE MANAGER -->
-   <section class="panel hidden" id="managePanel">
-    <div class="panel-head">
-     <div>
-      <h2 data-i18n="mgrHeading">Package Manager</h2>
-      <p data-i18n="mgrSub">Danh sách package trong repo.</p>
-     </div>
-     <span class="step" id="packageCount">0 PACKAGES</span>
-    </div>
-    <div id="packageList">
-     <div class="empty" data-i18n="emptyPkg">Chưa có package.</div>
-    </div>
-    <hr class="divider">
-    <button class="btn primary wide" id="nextPackage" type="button">+ Create Package 1</button>
-    <button class="btn outline wide" id="backToRepo" type="button" style="margin-top:4px" data-i18n="btnEditRepo">Edit Repository</button>
-   </section>
+ <main>
+  <div class="hero">
+   <div class="eyebrow" data-i18n="eyebrow">3105 DEVELOPMENT TOOLS</div>
+   <h1 data-i18n="heroTitle">Repository Creator</h1>
+   <p data-i18n="heroDesc">Tạo repo và package scale gọn, kính mờ tối đồng bộ, xuất đúng chuẩn JSON.</p>
   </div>
 
-  <!-- JSON PREVIEW -->
-  <aside>
-   <section class="panel json-panel">
-    <div class="json-head">
-     <h2 data-i18n="previewHeading">JSON Preview</h2>
-     <span class="live">● LIVE</span>
-    </div>
-    <div class="repo-preview">
-     <div class="repo-info">
-      <div class="repo-icon" id="previewIcon">
-       <img src="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png" alt="Logo">
-      </div>
+  <div class="layout">
+   <div>
+    <!-- REPOSITORY -->
+    <section class="panel" id="repoPanel">
+     <div class="panel-head">
       <div>
-       <strong id="previewName">3105 Repository</strong>
-       <small id="previewId">com.yangjiii.3105</small>
+       <h2 data-i18n="repoHeading">Repository Information</h2>
+       <p data-i18n="repoSub">Thông tin cơ bản của kho.</p>
+      </div>
+      <span class="step">01</span>
+     </div>
+     <div class="grid" id="repoFields">
+      <div class="field full">
+       <div class="field-top"><label data-i18n="lblRepoId">Repository Identifier *</label></div>
+       <input id="repoId" value="com.yangjiii.3105" placeholder="com.example.repository">
+      </div>
+      <div class="field full">
+       <div class="field-top"><label data-i18n="lblRepoName">Repository Name *</label></div>
+       <input id="repoName" value="3105 Repository" placeholder="3105 Repository">
+      </div>
+      <div class="field full">
+       <div class="field-top">
+        <label data-i18n="lblRepoDesc">Description</label>
+        <button class="remove-field" data-remove="repoDesc" type="button">×</button>
+       </div>
+       <textarea id="repoDesc">Nguồn chính thức cho hệ thống repository của 3105.</textarea>
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblRepoColor">Accent Color (#RRGGBB)</label>
+        <button class="remove-field" data-remove="repoColor" type="button">×</button>
+       </div>
+       <div class="color-box">
+        <input type="color" id="repoColor" class="color-picker" value="#8b7bff">
+        <input type="text" id="repoColorHex" class="color-hex" value="#8B7BFF" maxlength="7" placeholder="#8B7BFF">
+       </div>
+       <div class="hint" data-i18n="hintColor">Mã màu hex chuẩn 6 ký tự (#RRGGBB).</div>
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblRepoIcon">Repository Icon</label>
+        <button class="remove-field" data-remove="repoIcon" type="button">×</button>
+       </div>
+       <input id="repoIcon" value="assets/repository-icon.png" placeholder="assets/icon.png">
+       <div class="hint" data-i18n="hintRepoIcon">Đường dẫn hoặc URL icon repo.</div>
       </div>
      </div>
-     <div class="stats">
-      <div class="stat">
-       <strong id="statPackages">0</strong>
-       <span data-i18n="statPkg">PACKAGES</span>
+     <button class="btn primary wide" id="createRepo" type="button" data-i18n="btnCreateRepo">✦ Create Repository</button>
+    </section>
+
+    <!-- PACKAGE FORM -->
+    <section class="panel hidden" id="packagePanel">
+     <div class="panel-head">
+      <div>
+       <h2 id="packageHeading" data-i18n="pkgHeading">Create Package</h2>
+       <p data-i18n="pkgSub">Nhập dữ liệu cho package.</p>
       </div>
-      <div class="stat">
-       <strong>1</strong>
-       <span data-i18n="statSchema">SCHEMA</span>
+      <span class="step">02</span>
+     </div>
+     <div class="grid" id="packageFields">
+      <div class="field full">
+       <div class="field-top"><label data-i18n="lblPkgId">Package Identifier *</label></div>
+       <input id="pId" placeholder="ios-18-wall">
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblKind">Kind</label>
+        <button class="remove-field" data-remove="pKind" type="button">×</button>
+       </div>
+       <input id="pKind" placeholder="wallpaper">
+       <div class="hint" data-i18n="hintKind">Tự động chuyển sang chữ thường.</div>
+      </div>
+      <div class="field">
+       <div class="field-top"><label data-i18n="lblPkgName">Package Name *</label></div>
+       <input id="pName" placeholder="iOS 18 Wallpaper">
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblAuthor">Author</label>
+        <button class="remove-field" data-remove="pAuthor" type="button">×</button>
+       </div>
+       <input id="pAuthor" placeholder="Author">
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblVersion">Version</label>
+        <button class="remove-field" data-remove="pVersion" type="button">×</button>
+       </div>
+       <input id="pVersion" value="1.0.0" placeholder="1.0.0">
+      </div>
+      <div class="field full">
+       <div class="field-top">
+        <label data-i18n="lblSummary">Summary</label>
+        <button class="remove-field" data-remove="pSummary" type="button">×</button>
+       </div>
+       <input id="pSummary" placeholder="Short summary">
+      </div>
+      <div class="field full">
+       <div class="field-top">
+        <label data-i18n="lblDesc">Description</label>
+        <button class="remove-field" data-remove="pDescription" type="button">×</button>
+       </div>
+       <textarea id="pDescription" placeholder="Detailed description..."></textarea>
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblCategory">Category</label>
+        <button class="remove-field" data-remove="pCategory" type="button">×</button>
+       </div>
+       <input id="pCategory" placeholder="Apple">
+       <div class="hint" data-i18n="hintCategory">Tự động thêm vào tags.</div>
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblTags">Tags</label>
+        <button class="remove-field" data-remove="pTags" type="button">×</button>
+       </div>
+       <textarea id="pTags" placeholder="Apple&#10;Wallpaper"></textarea>
+       <div class="hint" data-i18n="hintTags">Mỗi tag một dòng.</div>
+      </div>
+      <div class="field full">
+       <div class="field-top">
+        <label data-i18n="lblPkgIcon">Package Icon</label>
+        <button class="remove-field" data-remove="pIcon" type="button">×</button>
+       </div>
+       <input id="pIcon" placeholder="https://.../icon.png">
+      </div>
+      <div class="field full">
+       <div class="field-top">
+        <label data-i18n="lblScreenshots">Screenshots</label>
+        <button class="remove-field" data-remove="pScreenshots" type="button">×</button>
+       </div>
+       <textarea id="pScreenshots" placeholder="https://.../shot1.png"></textarea>
+       <div class="hint" data-i18n="hintScreenshots">Mỗi URL một dòng.</div>
       </div>
      </div>
-    </div>
-    <div class="json-code" id="jsonOutput"></div>
-    <div class="json-label">JSON · UTF-8</div>
-    <hr class="divider">
-    <button class="btn dark wide" id="copyJSON" type="button" data-i18n="btnCopy">▣ Copy JSON</button>
-    <button class="btn light wide" id="downloadJSON" type="button" style="margin-top:4px" data-i18n="btnDlRepo">↓ Download repo.json</button>
-    <button class="btn outline wide" id="downloadPackages" type="button" style="margin-top:4px" data-i18n="btnDlPkg">↓ Download packages.json</button>
-   </section>
-  </aside>
- </div>
-</main>
+
+     <hr class="divider">
+
+     <div class="panel-head">
+      <div>
+       <h2 data-i18n="distHeading">Distribution</h2>
+       <p data-i18n="distSub">Gói tải, mã băm và ngày phát hành.</p>
+      </div>
+     </div>
+     <div class="grid">
+      <div class="field full">
+       <div class="field-top">
+        <label data-i18n="lblDownload">Download Path</label>
+        <button class="remove-field" data-remove="pDownload" type="button">×</button>
+       </div>
+       <input id="pDownload" placeholder="packages/package.tendies">
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblSha">SHA256</label>
+        <button class="remove-field" data-remove="pSha" type="button">×</button>
+       </div>
+       <input id="pSha" placeholder="SHA256">
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblSize">Size (bytes)</label>
+        <button class="remove-field" data-remove="pSize" type="button">×</button>
+       </div>
+       <input id="pSize" type="number" placeholder="12587406">
+      </div>
+      <div class="field">
+       <div class="field-top">
+        <label data-i18n="lblDate">Published Date</label>
+        <button class="remove-field" data-remove="pDate" type="button">×</button>
+       </div>
+       <input id="pDate" type="date">
+      </div>
+     </div>
+
+     <hr class="divider">
+
+     <div class="panel-head">
+      <div>
+       <h2 data-i18n="osHeading">Supported OS</h2>
+       <p data-i18n="osSub">Chỉ iOS 27 mới có ô nhập build (nhấn Enter xuống dòng để thêm).</p>
+      </div>
+      <span class="step">iOS</span>
+     </div>
+     <div id="osRows"></div>
+     <button class="btn light" type="button" id="addOS" data-i18n="btnAddOS">+ Add OS Range</button>
+
+     <div class="checks">
+      <label><input type="checkbox" id="pFeatured"> <span data-i18n="lblFeatured">Featured</span></label>
+      <label><input type="checkbox" id="pPrivate"> <span data-i18n="lblPrivate">Is Private</span></label>
+     </div>
+
+     <hr class="divider">
+     <button class="btn primary wide" id="createPackage" type="button" data-i18n="btnCreatePkg">✦ Create Package</button>
+     <button class="btn outline wide hidden" id="cancelEdit" type="button" style="margin-top:4px" data-i18n="btnCancelEdit">Cancel Editing</button>
+    </section>
+
+    <!-- PACKAGE MANAGER -->
+    <section class="panel hidden" id="managePanel">
+     <div class="panel-head">
+      <div>
+       <h2 data-i18n="mgrHeading">Package Manager</h2>
+       <p data-i18n="mgrSub">Danh sách package trong repo.</p>
+      </div>
+      <span class="step" id="packageCount">0 PACKAGES</span>
+     </div>
+     <div id="packageList">
+      <div class="empty" data-i18n="emptyPkg">Chưa có package.</div>
+     </div>
+     <hr class="divider">
+     <button class="btn primary wide" id="nextPackage" type="button">+ Create Package 1</button>
+     <button class="btn outline wide" id="backToRepo" type="button" style="margin-top:4px" data-i18n="btnEditRepo">Edit Repository</button>
+    </section>
+   </div>
+
+   <!-- JSON PREVIEW -->
+   <aside>
+    <section class="panel json-panel">
+     <div class="json-head">
+      <h2 data-i18n="previewHeading">JSON Preview</h2>
+      <span class="live">● LIVE</span>
+     </div>
+     <div class="repo-preview">
+      <div class="repo-info">
+       <div class="repo-icon" id="previewIcon">
+        <img src="https://raw.githubusercontent.com/YangJiiii/3105/refs/heads/main/docs/images/app-icon.png" alt="Logo">
+       </div>
+       <div>
+        <strong id="previewName">3105 Repository</strong>
+        <small id="previewId">com.yangjiii.3105</small>
+       </div>
+      </div>
+      <div class="stats">
+       <div class="stat">
+        <strong id="statPackages">0</strong>
+        <span data-i18n="statPkg">PACKAGES</span>
+       </div>
+       <div class="stat">
+        <strong>1</strong>
+        <span data-i18n="statSchema">SCHEMA</span>
+       </div>
+      </div>
+     </div>
+     <div class="json-code" id="jsonOutput"></div>
+     <div class="json-label">JSON · UTF-8</div>
+     <hr class="divider">
+     <button class="btn dark wide" id="copyJSON" type="button" data-i18n="btnCopy">▣ Copy JSON</button>
+     <button class="btn light wide" id="downloadJSON" type="button" style="margin-top:4px" data-i18n="btnDlRepo">↓ Download repo.json</button>
+     <button class="btn outline wide" id="downloadPackages" type="button" style="margin-top:4px" data-i18n="btnDlPkg">↓ Download packages.json</button>
+    </section>
+   </aside>
+  </div>
+ </main>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -1027,10 +959,10 @@ let hiddenPackageFields=new Set();
 const i18n={
  vi:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"Repo Tool · v4.0",
+  headerSub:"Repo Tool · v4.1",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
-  heroDesc:"Tạo repo và package nhỏ gọn, kính mờ tối đồng bộ, xuất đúng chuẩn JSON.",
+  heroDesc:"Tạo repo và package scale gọn, kính mờ tối đồng bộ, xuất đúng chuẩn JSON.",
   repoHeading:"Repository Information",
   repoSub:"Thông tin cơ bản của kho.",
   lblRepoId:"Repository Identifier *",
@@ -1089,10 +1021,10 @@ const i18n={
  },
  en:{
   brandTitle:"3105 Repo Creator",
-  headerSub:"Repo Tool · v4.0",
+  headerSub:"Repo Tool · v4.1",
   eyebrow:"3105 DEVELOPMENT TOOLS",
   heroTitle:"Repository Creator",
-  heroDesc:"Compact uniform dark glass UI for creating repos and packages with valid JSON.",
+  heroDesc:"Scaled dark glass UI for creating repos and packages with valid JSON.",
   repoHeading:"Repository Information",
   repoSub:"Basic repository details.",
   lblRepoId:"Repository Identifier *",
